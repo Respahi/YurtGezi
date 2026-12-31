@@ -4649,7 +4649,14 @@ addEventListener('keyup',e=>keys[e.code]=false);
 addEventListener('blur',()=>{for(const k in keys)keys[k]=false;});
 for(const b of document.querySelectorAll('#pad button')){
   b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);keys[b.dataset.key]=true;canlan();};
-  b.onlostpointercapture=()=>keys[b.dataset.key]=false;
+  b.onpointermove=e=>{
+    if(b.dataset.key!=='KeyA'||!(e.buttons&1))return;
+    const box=b.getBoundingClientRect(),up=box.top+box.height*.25;
+    keys.KeyW=e.clientY<up;
+    canlan();
+  };
+  b.onpointerup=()=>{keys[b.dataset.key]=false;keys.KeyW=false;};
+  b.onlostpointercapture=()=>{keys[b.dataset.key]=false;keys.KeyW=false;};
 }
 function bak(x,y){
   player.yaw-=x;
@@ -4681,7 +4688,7 @@ document.addEventListener('pointerlockchange',()=>{
 document.addEventListener('mousemove',e=>{if(locked)bak(e.movementX*.0022,e.movementY*.0022);});
 
 function stepWalk(dt){
-  const sp=(keys.ShiftLeft||keys.ShiftRight?320:150)*dt;
+  const sp=(keys.ShiftLeft||keys.ShiftRight?480:225)*dt;
   let fx=0,fz=0; if (keys.KeyW||keys.ArrowUp) fz-=1; if (keys.KeyS||keys.ArrowDown) fz+=1; if (keys.KeyA||keys.ArrowLeft) fx-=1; if (keys.KeyD||keys.ArrowRight) fx+=1;
   if (!locked){ if (keys.KeyQ) player.yaw+=1.8*dt; if (keys.KeyE) player.yaw-=1.8*dt; }
   const L=Math.hypot(fx,fz);
