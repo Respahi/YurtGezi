@@ -5989,7 +5989,7 @@ function netKur(){ const w=renderer.domElement.width, h=renderer.domElement.heig
 ayar.value=Object.keys(DERINLIK).find(k=>DERINLIK[k]===NET.mercek); ayar.onchange=e=>{ NET.mercek=DERINLIK[e.target.value]; try { bellek.setItem('katlar-derinlik',e.target.value); } catch {} canlan(); };
 /* ---- canlı sinematik efektler (EF): gerçek zamanlı 3B hareket bulanıklığı (motion blur) + mercek alan derinliği (bokeh blur) ---- */
 const HAREKET={ kapali:0, hafif:.75, belirgin:1.45 };
-const EF={ mb:HAREKET.belirgin, rt:null, dt:null, sahne:null, ag:null, dk:null, mat:null, odak:2000, vp:new THREE.Matrix4(), onceVP:new THREE.Matrix4(), tersVP:new THREE.Matrix4(), hazirVP:false, kare:0,
+const EF={ mb:HAREKET.belirgin, rt:null, dt:null, sahne:null, ag:null, dk:null, mat:null, odak:900, vp:new THREE.Matrix4(), onceVP:new THREE.Matrix4(), tersVP:new THREE.Matrix4(), hazirVP:false, kare:0,
   sifirla(){ this.hazirVP=false; } };
 try { const h=bellek.getItem('katlar-hareket'); if (h in HAREKET) EF.mb=HAREKET[h]; } catch {}
 ayar.value=Object.keys(HAREKET).find(k=>HAREKET[k]===EF.mb)??'belirgin';
@@ -6003,34 +6003,32 @@ function efKur(){
   EF.rt.ekranGibi=true;
   if (!EF.sahne){
     const s2l=c=>{ const x=clamp(c,0,1); return mix(x.div(12.92),pow(x.add(.055).div(1.055),vec3(2.4)),step(.04045,x)); };
-    const U={ t:texture(EF.rt.texture), td:texture(EF.dt), tVP:uniform(new THREE.Matrix4()), oVP:uniform(new THREE.Matrix4()), kam:uniform(new THREE.Vector3()), wg:uniform(1), mb:uniform(0), dof:uniform(0), odak:uniform(2000), enBoy:uniform(1.77) };
+    const U={ t:texture(EF.rt.texture), td:texture(EF.dt), tVP:uniform(new THREE.Matrix4()), oVP:uniform(new THREE.Matrix4()), kam:uniform(new THREE.Vector3()), wg:uniform(1), camN:uniform(10), camF:uniform(260000), mb:uniform(0), dof:uniform(0), odak:uniform(900), enBoy:uniform(1.77) };
     EF.mat=tamEkran(U,(u,q)=>Fn(()=>{
       const sz=TSL.textureSize(u.td,0), szF=vec2(sz), szM=sz.sub(TSL.ivec2(1));
       const derin=uv=>u.td.load(clamp(TSL.ivec2(clamp(uv,vec2(0),vec2(.9999)).mul(szF)),TSL.ivec2(0),szM)).r;
+      const linZ=zb=>u.camN.mul(u.camF).div(max(u.camF.sub(clamp(zb,float(0),float(.99999)).mul(u.camF.sub(u.camN))),float(.01)));
       const dunya=(uv,zb)=>{ const zs=min(zb,float(.99985)), nz=select(u.wg.greaterThan(.5),zs,zs.mul(2).sub(1)); const w4=u.tVP.mul(vec4(uv.x.mul(2).sub(1),uv.y.oneMinus().mul(2).sub(1),nz,1)).toVar(); return w4.xyz.div(max(abs(w4.w),1e-5)); };
-      const c0=s2l(u.t.sample(q).rgb).toVar(), z0=derin(q).toVar(), w0=dunya(q,z0).toVar(), dist=TSL.distance(w0,u.kam).toVar();
+      const c0=s2l(u.t.sample(q).rgb).toVar(), z0=derin(q).toVar(), w0=dunya(q,z0).toVar(), dist=linZ(z0).toVar();
       // 3B kamera reprojection hareket vektörü (motion blur)
       const p4=u.oVP.mul(vec4(w0,1)).toVar(), pNdc=p4.xyz.div(max(abs(p4.w),1e-4)), pUV=vec2(pNdc.x.mul(.5).add(.5),pNdc.y.mul(-.5).add(.5));
       const rawV=select(p4.w.greaterThan(.01),q.sub(pUV),vec2(0)).toVar(), vLen=TSL.length(rawV).toVar();
       const vel=rawV.mul(smoothstep(.0003,.0014,vLen).mul(u.mb).mul(min(vLen,.045).div(max(vLen,1e-5)))).toVar();
-      // Sinematik mercek alan derinliği: orta plandaki sakura ağaçları tertemiz net, çok yakın ön plan (düşen yaprak/dallar) ve uzak arka plan pürüzsüz bokeh
-      const yakinEsik=min(u.odak.mul(.48), float(680)), uzakEsik=max(u.odak.mul(1.85), float(3800));
-      const cNear=clamp(yakinEsik.sub(dist).div(max(yakinEsik.mul(.85),160)),0,1);
-      const cFar=clamp(dist.sub(uzakEsik).div(max(dist.add(uzakEsik.mul(.65)),1200)),0,1);
-      const coc=smoothstep(.04,.95,max(cNear.mul(1.25),cFar.mul(.88))).mul(u.dof).toVar();
+      // Uzak plan alan derinliği (bokeh): yakındaki yaprak/çiçek/dallar her zaman %100 net, uzaklaştıkça pürüzsüz bulanıklaşır
+      const cFar=clamp(dist.sub(u.odak).div(max(dist,float(1))),0,1);
+      const coc=smoothstep(.02,.96,cFar).mul(u.dof).toVar();
       const ign=TSL.fract(float(52.9829189).mul(TSL.fract(dot(TSL.screenCoordinate.xy,vec2(.06711056,.00583715))))).toVar();
       const son=c0.toVar();
-      If(coc.greaterThan(.0003),()=>{
+      If(coc.greaterThan(.00025),()=>{
         const top=c0.toVar(), wt=float(1).toVar(), ang0=ign.mul(6.2831853), rad=vec2(coc.div(u.enBoy),coc);
-        for (let i=1;i<=20;i++){
-          const r=Math.sqrt((i-.5)/20), a=ang0.add(i*2.3999632);
+        for (let i=1;i<=24;i++){
+          const r=Math.sqrt((i-.5)/24), a=ang0.add(i*2.3999632);
           const uv2=clamp(q.add(vec2(TSL.cos(a),TSL.sin(a)).mul(rad).mul(r)),vec2(.001),vec2(.999));
-          const ci=s2l(u.t.sample(uv2).rgb).toVar(), di=TSL.distance(dunya(uv2,derin(uv2)),u.kam);
-          const cN2=clamp(yakinEsik.sub(di).div(max(yakinEsik.mul(.85),160)),0,1);
-          const cF2=clamp(di.sub(uzakEsik).div(max(di.add(uzakEsik.mul(.65)),1200)),0,1);
-          const coc2=smoothstep(.04,.95,max(cN2.mul(1.25),cF2.mul(.88))).mul(u.dof);
-          const ic=select(di.lessThan(dist.sub(75)).and(coc2.lessThan(coc.mul(.4))),float(.15),float(1));
-          const bk=ic.mul(float(1).add(pow(dot(ci,LUMA),3).mul(.85)));
+          const ci=s2l(u.t.sample(uv2).rgb).toVar(), di=linZ(derin(uv2));
+          const cF2=clamp(di.sub(u.odak).div(max(di,float(1))),0,1);
+          const coc2=smoothstep(.02,.96,cF2).mul(u.dof);
+          const ic=select(di.lessThan(dist.sub(40)),clamp(coc2.div(max(coc,float(1e-5))),0,1),float(1));
+          const bk=ic.mul(float(1).add(pow(clamp(dot(ci,LUMA),0,1.5),3).mul(.75)));
           top.addAssign(ci.mul(bk)); wt.addAssign(bk);
         }
         son.assign(top.div(wt));
@@ -6057,10 +6055,9 @@ function efKur(){
 function efCiz(dt){
   efKur(); EF.kare++;
   const w=EF.rt.width, h=EF.rt.height, u=EF.mat.uniforms;
-  // Yumuşak otomatik odak: sakura bulvarında orta/uzak ağaçlar net kalır; yakın bir dala bakınca odak oraya kayar
-  let hed=odakBul();
-  if (disarida && SAKURA_YOL.icinde(player.x,player.z)) hed=Math.max(1200, Math.min(hed, 2400));
-  EF.odak+=(Math.max(180,Math.min(5500,hed))-EF.odak)*Math.min(1,dt*4.5);
+  // Dinamik odak: yakın ağaca bakınca ön yapraklar (~2.5-4 m) net kalıp arka dallar ve manzara bulanıklaşır; yola bakınca ilk ~9.5 m net, uzak ağaçlar ve binalar bokeh olur
+  const hed=odakBul(), hedef=Math.max(220,Math.min(950,hed*1.12));
+  if (!EF.hazirVP) EF.odak=hedef; else EF.odak+=(hedef-EF.odak)*Math.min(1,dt*5);
   camera.updateMatrixWorld();
   EF.vp.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);
   EF.tersVP.copy(EF.vp).invert();
@@ -6068,10 +6065,11 @@ function efCiz(dt){
   u.t.value=EF.rt.texture; u.td.value=EF.dt;
   u.tVP.value.copy(EF.tersVP); u.oVP.value.copy(EF.onceVP); u.kam.value.copy(camera.position);
   u.wg.value=renderer.coordinateSystem===THREE.WebGPUCoordinateSystem?1:0;
+  u.camN.value=camera.near; u.camF.value=camera.far;
   const dtOlc=Math.max(.35,Math.min(1.4,(1/60)/Math.max(dt,.006)));
   u.mb.value=EF.mb*dtOlc;
   const sakuraIc=disarida && SAKURA_YOL.icinde(player.x,player.z);
-  const dGuc=NET.mercek<=0?0:(NET.mercek<1?.0022:.0048)*(sakuraIc?1.12:.85);
+  const dGuc=NET.mercek<=0?0:(NET.mercek<1?.0065:.0115)*(sakuraIc?1.08:.82);
   u.dof.value=disarida?dGuc:0;
   u.odak.value=EF.odak; u.enBoy.value=w/Math.max(1,h);
   renderer.setRenderTarget(EF.rt); renderer.render(scene,camera);
@@ -6080,7 +6078,22 @@ function efCiz(dt){
 }
 const halton=(i,b)=>{ let f=1,r=0; while (i>0){ f/=b; r+=f*(i%b); i=Math.floor(i/b); } return r; };
 function odakBul(){ const o=camera.position, d=new THREE.Vector3(); camera.getWorldDirection(d); let en=2500; const I=[1/d.x,1/d.y,1/d.z]; for (const [x0,z0,x1,z1,y0,y1,,tur] of COLL){ if (tur==='it') continue; /* eşya kutuları gerçek boyda değil (varsayılan 150 cm): netlik alçak sehpanın üstündeki boşluğa kayıyordu */ let a=1,b=en; for (const [k,p,q] of [[0,x0,x1],[1,y0,y1],[2,z0,z1]]){ const O=k===0?o.x:k===1?o.y:o.z, t0=(p-O)*I[k], t1=(q-O)*I[k]; a=Math.max(a,Math.min(t0,t1)); b=Math.min(b,Math.max(t0,t1)); } if (a<=b && a<en && a>1) en=a; }
-  const yz=FY[STATE.floor], tz=(d.y<0?yz-o.y:yz+300-o.y)/d.y; if (tz>0) en=Math.min(en,tz); return Math.max(60,en); }
+  if (disarida){
+    if (d.y<-.02){ const tz=(groundAt(o.x,o.z)-o.y)/d.y; if (tz>60 && tz<en) en=tz; }
+    if (SAKURA_3D.pos?.length){
+      for (const [tx,ty,tz,s] of SAKURA_3D.pos){
+        for (const [cy,r] of [[ty+360*s,270*s],[ty+160*s,70*s]]){
+          const mx=tx-o.x, my=cy-o.y, mz=tz-o.z, b=mx*d.x+my*d.y+mz*d.z;
+          if (b<-r || b-r>en) continue;
+          const disc=b*b-(mx*mx+my*my+mz*mz-r*r);
+          if (disc>0){ let t=b-Math.sqrt(disc); if (t<80) t=Math.max(140,Math.min(b+r*.35,340)); if (t>60 && t<en) en=t; }
+        }
+      }
+    }
+  } else {
+    const yz=FY[STATE.floor], tz=(d.y<0?yz-o.y:yz+300-o.y)/d.y; if (tz>0) en=Math.min(en,tz);
+  }
+  return Math.max(60,en); }
 // ışık taşması: pencere ve lamba gibi parlak yerlerin çevresine hafif parıltı; yalnız durunca toplanan karede, k arttıkça belirir
 const TASMA={ guc:1.3, rt:null };
 function tasmaCiz(){ const w=NET.top.width, h=NET.top.height, o={ type:THREE.HalfFloatType, depthBuffer:false }, u=NET.goster.uniforms; u.uT.value=TASMA.guc*Math.min(1,Math.max(0,(NET.k/NET.N-.25)/.6)); if (!u.uT.value) return;
