@@ -12,7 +12,11 @@
 header,#hint,#toast,#pad{position:fixed;display:flex;align-items:center;gap:8px}
 header{top:max(16px,env(safe-area-inset-top));left:16px;right:16px;pointer-events:none;justify-content:space-between}
 #room,select,button,#hint,#toast{background:rgba(15,29,31,.9);border:1px solid #ffffff30;border-radius:14px;padding:11px 16px;box-shadow:0 3px 15px #0002;color:inherit;font:inherit}
-#room{font-weight:600;max-width:55%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+header nav,#bIlkGiris{display:flex;align-items:center;gap:8px}
+#bIlkGiris{white-space:nowrap;font-weight:600}
+#bIlkGiris svg{color:#ffcbdc}
+#bIlkGiris:hover{background:#254341}
+#room{min-width:0;font-weight:600;max-width:55%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #room span{display:block;color:#abd7ce;font-size:12px;font-weight:500}
 select,button{pointer-events:auto;cursor:pointer;min-height:46px}
 #hint,#toast{bottom:24px;left:50%;transform:translateX(-50%);pointer-events:none;text-align:center;width:max-content;max-width:94vw;font-size:14px}
@@ -24,7 +28,15 @@ select,button{pointer-events:auto;cursor:pointer;min-height:46px}
  #pad button:first-child{grid-column:2}#pad button:nth-child(2){grid-column:1}
  #pad button:active{background:#29685c}
  .desktop{display:none}.touch{display:block}#hint{left:auto;right:14px;bottom:22px;width:135px;transform:none}
- #room,select{font-size:14px;padding:9px 12px}
+ #room,select,#bIlkGiris{font-size:14px;padding:9px 12px}
+ header{left:10px;right:10px;gap:6px}
+ header nav,#bIlkGiris{gap:5px}
+ #kat{max-width:26vw}
+ #bIlkGiris{padding-inline:9px}
+}
+@media(max-width:380px){
+ #bIlkGiris svg{display:none}
+ #room,select,#bIlkGiris{font-size:13px;padding:7px}
 }
 </style>
 <body>
@@ -176,6 +188,7 @@ const acilis=(()=>{
     bitti=true;
     clearTimeout(sure);
     document.getElementById('kat').disabled=false;
+    document.getElementById('bIlkGiris').disabled=false;
     setTimeout(()=>{
       el.classList.add('bitti');
       setTimeout(()=>el.remove(),700);
@@ -242,7 +255,7 @@ body.sakura-giris :is(header,#pad,#cross,#hint,#toast){display:none!important}
   <div id="skIpucu">Yol boyunca fareyle veya yön tuşlarıyla hafifçe sağa sola bakabilirsiniz</div>
 </div>
 <canvas id="c" aria-label="Yurt binası, üç boyutlu gezi"></canvas>
-<header><div id="room"></div><select disabled id="kat" aria-label="Kat seç"></select></header>
+<header><div id="room"></div><nav><button id="bIlkGiris" type="button" disabled><svg aria-hidden="true" width="15" height="16" viewBox="0 0 16 16"><path fill="currentColor" d="M3 2.6Q3 1.4 4.2 2L14 7.3Q15 8 14 8.7L4.2 14Q3 14.6 3 13.4Z"/></svg>İlk Gösterim</button><select disabled id="kat" aria-label="Kat seç"></select></nav></header>
 <div id="cross"></div><div id="toast" role="status"></div>
 <div id="hint"><span class="desktop">Gezmek için tıkla · WASD veya oklarla yürü · Fareyle bak · Esc ile serbest bırak</span><span class="touch">Oklara basıp sürükleyerek yürü · Ekranı sürükleyerek bak</span></div>
 <div id="pad"><button data-key="KeyW" aria-label="İleri">↑</button><button data-key="KeyA" aria-label="Sol">←</button><button data-key="KeyS" aria-label="Geri">↓</button><button data-key="KeyD" aria-label="Sağ">→</button></div>
@@ -252,6 +265,57 @@ body.sakura-giris :is(header,#pad,#cross,#hint,#toast){display:none!important}
 </script>
 
 <script type="module">
+// Ana sayfa her yayında güncel dosya imzalarını taşır. Yalnız istenen veriyi sakla.
+const imzalar = {"isik/2bca09dfa97b6ae5/gun.jpg":"956ee22be3f57ed099b6","isik/2bca09dfa97b6ae5/kose.bin":"a6dea1879a4112ddf0b3","isik/2bca09dfa97b6ae5/lamba.jpg":"c3127ba4000c2c12e51b","isik/2bca09dfa97b6ae5/veri.json":"eea501f4184ff9611cca","isik/2bca09dfa97b6ae5/yansi.jpg":"39bfaaa4d4e3e0c16577","isik/4ec8d5e3494d4fdd/gun.jpg":"1b97c38cf2e02572329e","isik/4ec8d5e3494d4fdd/kose.bin":"1207c344a1e0ee60bd39","isik/4ec8d5e3494d4fdd/lamba.jpg":"c0d0d4cb9a712125e271","isik/4ec8d5e3494d4fdd/veri.json":"7e5a620cf528f346df2b","isik/4ec8d5e3494d4fdd/yansi.jpg":"f71bd3be03e322ab38a9","isik/4ff525bfbd520847/gun.jpg":"0142fa4bab98a9e52ad2","isik/4ff525bfbd520847/kose.bin":"8109ca92ebfba3803ed6","isik/4ff525bfbd520847/lamba.jpg":"621ea8ec92d0aedc71e4","isik/4ff525bfbd520847/veri.json":"2f4cb7fead160d93f431","isik/4ff525bfbd520847/yansi.jpg":"34ff5ceb9aef8c636aae","isik/86d7abac10a7ace8/gun.jpg":"218f2a497e1e136ad29a","isik/86d7abac10a7ace8/kose.bin":"5114e787d2ecea32db98","isik/86d7abac10a7ace8/lamba.jpg":"d2886c2823f8aa3b2118","isik/86d7abac10a7ace8/veri.json":"c5b5be5f53f096b53642","isik/86d7abac10a7ace8/yansi.jpg":"067d7d2a581c2cb6732f","isik/f36c318ea412ca26/gun.jpg":"08b035bc7af14f6c7400","isik/f36c318ea412ca26/kose.bin":"a72d2950dce20fe8e9b0","isik/f36c318ea412ca26/lamba.jpg":"687a76c4a5191453be91","isik/f36c318ea412ca26/veri.json":"ad1a2372de130f07f9b8","isik/f36c318ea412ca26/yansi.jpg":"d7300bfbb68be6cdd2cf","isik/liste.json":"676796d663a5d669afc3","models/araclar/clio.glb":"8c4ed2a7cc5d76077451","models/araclar/corolla.glb":"2756549e7d829ac68fd2","models/araclar/doblo.glb":"2e3388dd5384e0888070","models/araclar/duster.glb":"015fa5b09a65704d4168","models/araclar/golf7.glb":"dbad7a8a3ae43b915752","models/araclar/jazz.glb":"03d9a241cbb6288c2b01","models/araclar/megane1.glb":"0c3fc44e96d79aed0abd","models/araclar/octavia.glb":"bf6c6c86a1bd2a4eac52","models/araclar/p3008.glb":"6cbfd878c67f46cbfbd5","models/araclar/passat.glb":"f7af2882639945041ba5","models/araclar/polo.glb":"c91c04312f8b73223c3e","models/araclar/sprinter.glb":"9444c72491191c4964e1","models/araclar/superb.glb":"1ad6a90b703aed9b9709","models/sakura.bin":"c09799d2a87e81bfe8c3","ses/sakura-yolu.mp3":"d8af07e2ef5f4b61426c","textures/asphalt_02/diff.jpg":"1aa5ce99f58a625c71d4","textures/asphalt_02/nor.jpg":"42a1c381b53204e83a98","textures/asphalt_02/rough.jpg":"0a10ebe66c1e8df091c9","textures/beige_wall_001/diff.jpg":"222d4d2e7d5c425c97e5","textures/beige_wall_001/nor.jpg":"7f5cbecd6766f44034f3","textures/beige_wall_001/rough.jpg":"a76e2307d8ec47d1be1d","textures/cevre/dal.webp":"85dc6b44c2ea508725e6","textures/cevre/malzeme-n.jpg":"ee896ea4cb58cfabf410","textures/cevre/malzeme.jpg":"b037385bf350a505c878","textures/cevre/on-kabartma.jpg":"b86b2ea1470c435d4fb2","textures/cevre/on-ufuk.jpg":"084edb69d8d047ff9437","textures/cevre/ufuk.jpg":"5868f06affdbc97f9c6f","textures/cevre/yaprak.webp":"338e059e0ba6bf4bfe08","textures/cevre/zemin-tur.png":"79297539e3240b91e46d","textures/cevre/zemin.jpg":"05af0488e8358edd07dd","textures/cevre/zemin.json":"5a842b4b3834ca8a0e6f","textures/clay_plaster/diff.jpg":"82e43c68bddebb55a185","textures/clay_plaster/nor.jpg":"359f814292005ab16be8","textures/clay_plaster/rough.jpg":"e91a6238456b54a82dbf","textures/clay_roof_tiles_02/diff.jpg":"227a062b38b170e02c27","textures/clay_roof_tiles_02/nor.jpg":"1548d3ebce335a4590d9","textures/clay_roof_tiles_02/rough.jpg":"6d7596c4f3644ac50237","textures/concrete_floor_worn_001/diff.jpg":"e29b45cdcd6d02fae3c0","textures/concrete_floor_worn_001/nor.jpg":"3b782137e34d63fd59b2","textures/concrete_floor_worn_001/rough.jpg":"b904992f0d75da2c41ed","textures/crepe_georgette/diff.jpg":"5aacc2bbc60b7d0fec63","textures/crepe_georgette/nor.jpg":"dfa6c138f5d9a68c0577","textures/crepe_georgette/rough.jpg":"0e47dd3d5ff713bd5c79","textures/gok/kloofendal_overcast_puresky.jpg":"ad458317585921c4b4a0","textures/grey_oak_veneer_01/diff.jpg":"e2c51941364cdbdcf86a","textures/grey_oak_veneer_01/nor.jpg":"dda6171acf2aedf66d28","textures/grey_oak_veneer_01/rough.jpg":"9d3af870e4b49f093c32","textures/laminate_floor_02/diff.jpg":"c112a8fb107d8600a297","textures/laminate_floor_02/nor.jpg":"ec501e1c76269cabc164","textures/laminate_floor_02/rough.jpg":"4328a84c7986d2bf6bed","textures/leather_white/diff.jpg":"108bb4bdc0471e09d156","textures/leather_white/nor.jpg":"51bdac4b76da70dc54c2","textures/leather_white/rough.jpg":"08257c23199ec87626b6","textures/mocha_oak_veneer/diff.jpg":"8f3a54d470b917b5297c","textures/mocha_oak_veneer/nor.jpg":"30808ae99f182e4b49b3","textures/mocha_oak_veneer/rough.jpg":"8406d9c16c5630eaf83e","textures/oak_veneer_01/diff.jpg":"c14681f72f59f17bff56","textures/oak_veneer_01/nor.jpg":"1297acf7b4476d5ccd83","textures/oak_veneer_01/rough.jpg":"2d2477a3041cff9e9348","textures/velour_velvet/diff.jpg":"5f397db48c0a37bddd39","textures/velour_velvet/nor.jpg":"046c92c48c1cb36656d3","textures/velour_velvet/rough.jpg":"e5eb20533bc22a4b9c47","textures/white_oak_veneer/diff.jpg":"8fdec14fd3c06de90769","textures/white_oak_veneer/nor.jpg":"9e8dd65e443d92107caa","textures/white_oak_veneer/rough.jpg":"a8670e80f203bd031ac3","textures/white_plaster_02/diff.jpg":"a1ebbe091bd1ae93d2ab","textures/white_plaster_02/nor.jpg":"eb572ca3630d5bfde72e","textures/white_plaster_02/rough.jpg":"4ff1fe957cd161b07f72","textures/yurt-antrasit/diff.jpg":"b1f9d831244bea69378d","textures/yurt-antrasit/nor.jpg":"76f9ad3ceaf66a687fba","textures/yurt-antrasit/rough.jpg":"3a4fc316da5907f27465","textures/yurt-arazi/diff.jpg":"bc823d4de166ecd29a3d","textures/yurt-arazi/nor.jpg":"1c4389c604423d5de749","textures/yurt-arazi/rough.jpg":"cdd434418b99b223c452","textures/yurt-boya/diff.jpg":"bdb6940c4af9651ac47c","textures/yurt-boya/nor.jpg":"0e4458a1aed65f94dab2","textures/yurt-boya/rough.jpg":"85cf6dc2252958aad8d4","textures/yurt-ekose/diff.jpg":"eea6dfd40beddd50c969","textures/yurt-ekose/nor.jpg":"a2f0e11d2dfd55e6e02e","textures/yurt-ekose/rough.jpg":"1e697cc2fbd370d2ba3b","textures/yurt-fayans/diff.jpg":"d758f1dd4743a55afe5e","textures/yurt-fayans/nor.jpg":"dd3e9448be17d9bed24c","textures/yurt-fayans/rough.jpg":"f497da07aa64f964ccd6","textures/yurt-halibej/diff.jpg":"4d266dcc9d85fd9a4d60","textures/yurt-halibej/nor.jpg":"4aa6f9d8039dc3a89fef","textures/yurt-halibej/rough.jpg":"89a9bcba5c9464d52d57","textures/yurt-halikaro/diff.jpg":"0b21994c4be9e7f85da5","textures/yurt-halikaro/nor.jpg":"bf0c8d31a33875e633cd","textures/yurt-halikaro/rough.jpg":"1e697cc2fbd370d2ba3b","textures/yurt-kahvemermer/diff.jpg":"79f2bd5716cb22e48ca9","textures/yurt-kahvemermer/nor.jpg":"c96e8f9af8f14571396a","textures/yurt-kahvemermer/rough.jpg":"4b1c51102fc1741d0879","textures/yurt-koyufayans/diff.jpg":"bf6a4f446faef4ddc663","textures/yurt-koyufayans/nor.jpg":"eecb7009c6bda7dd47c5","textures/yurt-koyufayans/rough.jpg":"f76c1a82225dc90f6c10","textures/yurt-koyuzemin/diff.jpg":"5bbc03a0ba0d015dd4c7","textures/yurt-koyuzemin/nor.jpg":"6b7d80f5f45b65a978e9","textures/yurt-koyuzemin/rough.jpg":"fcce5fa52e5ca6cab750","textures/yurt-nevresim/diff.jpg":"db17eaf0d7cef533f818","textures/yurt-nevresim/nor.jpg":"d6ea0b39120b141d5f1c","textures/yurt-nevresim/rough.jpg":"5470f46b66ce1180f32c","textures/yurt-oluklu/diff.jpg":"9514e1346cd3e599cf62","textures/yurt-oluklu/nor.jpg":"d295804b478ca6161f4e","textures/yurt-oluklu/rough.jpg":"d01106c7fe3c245adc53","textures/yurt-pano/p1.jpg":"d25181295a30ed798718","textures/yurt-pano/p2.jpg":"7e2a564766802ffd4efe","textures/yurt-pano/p3.jpg":"cd7f8ce3140241025151","textures/yurt-pano/p5.jpg":"4a0e444eb2b3ff5fe5e4","textures/yurt-pano/p6.jpg":"edc90419d9067758ed85","textures/yurt-seramik/diff.jpg":"27b89351e14893921722","textures/yurt-seramik/nor.jpg":"f7c5c3d57195bf332569","textures/yurt-seramik/rough.jpg":"5ee9edbd04eb4c4b8f7e","textures/yurt-siyahmermer/diff.jpg":"c7f9524b867653fa366b","textures/yurt-siyahmermer/nor.jpg":"85fa97c5c22e9d2e2540","textures/yurt-siyahmermer/rough.jpg":"97c903365394ba99f9d7","textures/yurt-yemekkaro/diff.jpg":"989acbf8e8bbbb6436c7","textures/yurt-yemekkaro/nor.jpg":"82a442ce8aa30edba4cd","textures/yurt-yemekkaro/rough.jpg":"42d988b21fa171ef6aa8"};
+const depo = (async()=>{
+  try {
+    return await caches.open('yurt-gezi-' + new URL('.', location.href).pathname);
+  } catch { return null; }
+})();
+
+function dosyaAdresi(yol, imza){
+  const url = new URL(yol, location.href);
+  url.search = '?v=' + encodeURIComponent(imza);
+  return url.href;
+}
+
+async function geziGetir(yol){
+  const ad = yol.split('?')[0];
+  const imza = imzalar[ad];
+  if (!imza) return fetch(yol);
+  const adres = dosyaAdresi(ad, imza);
+  const d = await depo;
+  if (d){
+    try {
+      const yanit = await d.match(adres);
+      if (yanit) return yanit;
+    } catch {}
+  }
+  const yanit = await fetch(adres);
+  if (d && yanit.status===200){
+    try { d.put(adres, yanit.clone()).catch(()=>{}); } catch {}
+  }
+  return yanit;
+}
+
+// Yalnızca bu geziye ait artık kullanılmayan dosyaları temizle.
+async function eskiSurumleriTemizle(){
+  const d=await depo;
+  if (!d) return;
+  const guncel=new Set(Object.entries(imzalar).map(([ad,imza])=>dosyaAdresi(ad,imza)));
+  for (const istek of await d.keys()){
+    if (!guncel.has(istek.url)) await d.delete(istek);
+  }
+}
+
+async function isikResmi(yol,oku){
+  const r=await geziGetir(yol);
+  if (!r.ok) throw new Error(yol);
+  const url=URL.createObjectURL(await r.blob());
+  try { return await oku(url); }
+  finally { URL.revokeObjectURL(url); }
+}
+
 const bellek={
   getItem:k=>(k==='katlar-ilk-giris-v1'||k.startsWith('katlar-otomatik-v1-'))?localStorage.getItem(k):null,
   setItem(k,v){ if((k==='katlar-ilk-giris-v1'||k.startsWith('katlar-otomatik-v1-'))) localStorage.setItem(k,v); },
@@ -399,13 +463,13 @@ const hafifKaynak=darEkran || azBellek;
 const acilisSecimi=(()=>{ try { const ad=bellek.getItem('katlar-kalite'); return Object.hasOwn(KALITE,ad)?ad:'otomatik'; } catch { return 'otomatik'; } })();
 let kaliteSecimi=acilisSecimi, kaynakKalite=acilisSecimi==='otomatik'?(hafifKaynak?'hizli':'dengeli'):acilisSecimi;
 function ilkTurMu(){
-  if (new URLSearchParams(location.search).get('giris')==='1') return true;
-  try { return !bellek.getItem('katlar-ilk-giris-v1') && !matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+  try { return !bellek.getItem('katlar-ilk-giris-v1'); }
   catch { return false; }
 }
 window.__ilkGiris=ilkTurMu();
-const _onSakuraBin=location.protocol!=='file:'?fetch('models/sakura.bin').then(r=>{ if (!r.ok) throw new Error('sakura.bin'); return r.arrayBuffer(); }):null;
-const _onZeminJson=location.protocol!=='file:'?fetch('textures/cevre/zemin.json').then(r=>{ if (!r.ok) throw new Error('zemin.json'); return r.json(); }):null;
+const _onSakuraBin=location.protocol!=='file:'?geziGetir('models/sakura.bin').then(r=>{ if (!r.ok) throw new Error('sakura.bin'); return r.arrayBuffer(); }):null;
+const _onZeminJson=location.protocol!=='file:'?geziGetir('textures/cevre/zemin.json').then(r=>{ if (!r.ok) throw new Error('zemin.json'); return r.json(); }):null;
 const renderer = new THREE.WebGPURenderer({ canvas, antialias:kaynakKalite!=='hizli', powerPreference:'high-performance', forceWebGL:/[?&]webgl=1/.test(location.search) || /Firefox/.test(navigator.userAgent) });
 try { acilis.ilerle(2,'Görüntü hazırlanıyor…'); await renderer.init(); }
 catch (e){
@@ -499,7 +563,7 @@ THREE.DefaultLoadingManager.onLoad = () => canlan();
 /* ---------------- malzemeler (alt katlar) ---------------- */
 const TL = new THREE.TextureLoader();
 // görüntüler ana iş parçacığı dışında açılır ve kaliteye göre küçültülür; t hemen döner, dolunca kendini gösterir
-function dokuDoldur(t, url, enb=KALITE[kaynakKalite].doku, kritik=true){ t.userData.url=url; const is=fetch(url).then(r=>{ if (!r.ok) throw new Error(url); return r.blob(); }).then(async b=>{ const o={ imageOrientation:'flipY', premultiplyAlpha:'none', colorSpaceConversion:'none' }; let im=await createImageBitmap(b,o);
+function dokuDoldur(t, url, enb=KALITE[kaynakKalite].doku, kritik=true){ t.userData.url=url; const is=geziGetir(url).then(r=>{ if (!r.ok) throw new Error(url); return r.blob(); }).then(async b=>{ const o={ imageOrientation:'flipY', premultiplyAlpha:'none', colorSpaceConversion:'none' }; let im=await createImageBitmap(b,o);
     if (Math.max(im.width,im.height)>enb){ const k=enb/Math.max(im.width,im.height), e=im; im=await createImageBitmap(e,{ resizeWidth:Math.round(e.width*k), resizeHeight:Math.round(e.height*k), resizeQuality:'medium' }); e.close(); }
     t.image=im; t.flipY=false; t.needsUpdate=true; canlan(); return t; }); if (kritik) acilisDokular.add(is); return is.finally(()=>acilisDokular.delete(is)); }
 // boş zaman kuyruğu: yürürken iş yapılmaz, her seferinde tek küçük iş
@@ -4057,7 +4121,7 @@ const _dm=(ad,d,o={})=>{ const m=new THREE.NodeMaterial(); m.setValues({ toneMap
     _dm('dCim',{ positionNode:konum, vertexNode:select(gizli.greaterThan(.5),vec4(0,0,2,1),cameraProjectionMatrix.mul(positionView)), fragmentNode:vec4(vC,1) },{ side:yan }); }
 }
 /* yükleme: katman dizisi ızgara resimden sökülür (kalite düşükse küçültülür) */
-DIS.dizi=(ad,srgb)=>fetch('textures/cevre/'+ad).then(r=>{ if (!r.ok) throw new Error(ad); return r.blob(); }).then(b=>createImageBitmap(b,{ premultiplyAlpha:'none', colorSpaceConversion:'none' })).then(im=>{ const k=im.width/4, n=Math.min(k,kaynakKalite==='yuksek'?1024:kaynakKalite==='dengeli'?512:256), v=new Uint8Array(n*n*4*16), c=document.createElement('canvas'); c.width=c.height=n; const g=c.getContext('2d',{ willReadFrequently:true }); g.imageSmoothingQuality='high'; g.setTransform(1,0,0,-1,0,n);
+DIS.dizi=(ad,srgb)=>geziGetir('textures/cevre/'+ad).then(r=>{ if (!r.ok) throw new Error(ad); return r.blob(); }).then(b=>createImageBitmap(b,{ premultiplyAlpha:'none', colorSpaceConversion:'none' })).then(im=>{ const k=im.width/4, n=Math.min(k,kaynakKalite==='yuksek'?1024:kaynakKalite==='dengeli'?512:256), v=new Uint8Array(n*n*4*16), c=document.createElement('canvas'); c.width=c.height=n; const g=c.getContext('2d',{ willReadFrequently:true }); g.imageSmoothingQuality='high'; g.setTransform(1,0,0,-1,0,n);
   for (let i=0;i<16;i++){ g.drawImage(im,(i%4)*k,(i>>2)*k,k,k,0,0,n,n); v.set(g.getImageData(0,0,n,n).data,i*n*n*4); } im.close(); const t=new THREE.DataArrayTexture(v,n,n,16); t.format=THREE.RGBAFormat; t.colorSpace=srgb?THREE.SRGBColorSpace:THREE.NoColorSpace; t.wrapS=t.wrapT=THREE.RepeatWrapping; t.minFilter=THREE.LinearMipmapLinearFilter; t.magFilter=THREE.LinearFilter; t.generateMipmaps=true; t.anisotropy=kaynakKalite==='yuksek'?8:4; t.needsUpdate=true; t.onUpdate=()=>{ t.image.data=null; t.onUpdate=null; }; return t; });
 
 /* ---- geometri: yüzeyler tek malzemede birleşir ---- */
@@ -4526,7 +4590,7 @@ function aracGlbYukle(ad){
   if (_aracGlbCache.has(ad)) return _aracGlbCache.get(ad);
   const p = (async()=>{
     const url = `models/araclar/${ad}.glb`;
-    const b = await fetch(url).then(r=>{ if(!r.ok) throw Error(url); return r.arrayBuffer(); });
+    const b = await geziGetir(url).then(r=>{ if(!r.ok) throw Error(url); return r.arrayBuffer(); });
     const dv = new DataView(b), chunks = []; let off = 12;
     while (off < b.byteLength){ const n = dv.getUint32(off,true), t = dv.getUint32(off+4,true); chunks.push([t,off+8,n]); off += 8 + n; }
     const json = JSON.parse(new TextDecoder().decode(new Uint8Array(b,chunks[0][1],chunks[0][2])));
@@ -5418,8 +5482,8 @@ function agacSec(k){ if (!AGAC.G.length || !SITE_G.visible) return; k.updateMatr
       DIS.dizi('malzeme.jpg',true).then(t=>{ u.tRenk.value=t; }), DIS.dizi(window.__ilkGiris?'on-kabartma.jpg':'malzeme-n.jpg',false).then(t=>{ u.tKab.value=t; }),
       tx('zemin.jpg',Math.min(4096,b)).then(t=>{ u.tFoto.value=t; }), tx('zemin-tur.png',1024,{ colorSpace:THREE.NoColorSpace }).then(t=>{ u.tTur.value=t; }),
       tx('dal.webp',Math.min(2048,KALITE[kaynakKalite].doku*2)).then(t=>{ u.tDal.value=t; }),
-      (_onSakuraBin??fetch('models/sakura.bin').then(r=>{ if (!r.ok) throw new Error('sakura.bin'); return r.arrayBuffer(); })).then(b=>{ SAKURA_3D.buf=b; sakura3DKur(); }),
-      (_onZeminJson??fetch(yer+'zemin.json').then(r=>r.json())).then(z=>sokakKur(z))
+      (_onSakuraBin??geziGetir('models/sakura.bin').then(r=>{ if (!r.ok) throw new Error('sakura.bin'); return r.arrayBuffer(); })).then(b=>{ SAKURA_3D.buf=b; sakura3DKur(); }),
+      (_onZeminJson??geziGetir(yer+'zemin.json').then(r=>r.json())).then(z=>sokakKur(z))
     ]).then(sonuclar=>{ for (const s of sonuclar) if (s.status==='rejected') hata(s.reason); });
     SITE_G.userData.sakuraHazir=sakuraIs;
     const yaprakIs=tx('yaprak.webp',Math.min(2048,KALITE[kaynakKalite].doku*2),{},!window.__ilkGiris).then(t=>{ u.tYap.value=t; });
@@ -6048,7 +6112,7 @@ const SAKURA_SES={
   yukle(){
     if (this.yuk || this.buf || this.el) return;
     if (location.protocol==='file:'){ this.yedekKur(); return; }
-    this.yuk=fetch(this.dosya).then(r=>{ if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+    this.yuk=geziGetir(this.dosya).then(r=>{ if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
       .then(ab=>{ this.baslatCtx(); if (!this.ctx) throw new Error('AudioContext'); return this.ctx.decodeAudioData(ab); })
       .then(buf=>{ this.buf=buf; this.calBaslat(); })
       .catch(()=>{ this.yuk=null; this.yedekKur(); });
@@ -6106,6 +6170,10 @@ kat.onchange=()=>{
   canlan();
 };
 addEventListener('keydown',e=>{
+  if(SAKURA_GIRIS.aktif){
+    if(e.code==='Escape' && SAKURA_GIRIS.tekrarMi) SAKURA_GIRIS.atlaIstegi();
+    return;
+  }
   if(e.target===kat || e.metaKey || e.ctrlKey || e.altKey) return;
   if(!/^(Key[WASDQE]|Arrow(Up|Down|Right|Left)|Shift(Left|Right))$/.test(e.code)) return;
   keys[e.code]=true; e.preventDefault(); canlan();
@@ -6140,7 +6208,7 @@ function bak(x,y){
 }
 let surukle=null;
 canvas.onpointerdown=e=>{
-  if(locked || surukle) return;
+  if(SAKURA_GIRIS.aktif || locked || surukle) return;
   canvas.setPointerCapture(e.pointerId);
   surukle={id:e.pointerId,x:e.clientX,y:e.clientY,hareket:false};
 };
@@ -6268,9 +6336,9 @@ function kusIsigi(C){ const D=C?.isik; if (!D?.yamalar){ uKus.value=0; return; }
 function isikYama(m,tip,D){      // tip: 'lm' (ışık haritası) | 'kose' (köşe verisi) | 'kapi'; gölgelendirici: Malzeme ve Isik (WebGPU çekirdeği)
   const n=m.clone(), lm=tip==='lm'; n.name=m.name; n.userData={ ...m.userData, asil:m }; n.envMapIntensity=1; n.hz={ tip, ayna:lm && AYNALI.has(m.name), duvar:m.name==='mirror', tavan:lm && m.name==='siyahT', parlak:m.userData.parlak, taban:m.userData.taban };
   if (lm){ n.lmGun=D.tGun; n.lmLamba=D.tLamba; } return n; }
-async function isikVeri(ozet){ if (ISIK.has(ozet)) return ISIK.get(ozet); const p=(async()=>{ ISIK_LISTE??=await fetch('isik/liste.json').then(r=>r.ok?r.json():[]).catch(()=>[]); if (!ISIK_LISTE.includes(ozet)) return null;
-    const y=`isik/${ozet}/`, D=await (await fetch(y+'veri.json')).json(), dk=f=>new Promise((ok,red)=>TL.load(y+f+'?'+D.zaman,t=>{ t.colorSpace=THREE.SRGBColorSpace; t.generateMipmaps=false; t.minFilter=THREE.LinearFilter; ok(t); },undefined,red));
-    const [a,b,k,yi]=await Promise.all([dk('gun.jpg'),dk('lamba.jpg'),fetch(y+'kose.bin?'+D.zaman).then(r=>r.arrayBuffer()),D.yansi ? new Promise((ok,red)=>{ const i=new Image(); i.onload=()=>ok(i); i.onerror=red; i.src=y+'yansi.jpg?'+D.zaman; }) : null]); if (yi) D.yansiIm=yi; D.tGun=a; D.tLamba=b; D.kose=new Uint8Array(k); return D; })().catch(e=>{ console.warn('Hazır ışık okunamadı',e); return null; }); ISIK.set(ozet,p); return p; }
+async function isikVeri(ozet){ if (ISIK.has(ozet)) return ISIK.get(ozet); const p=(async()=>{ ISIK_LISTE??=await geziGetir('isik/liste.json').then(r=>r.ok?r.json():[]).catch(()=>[]); if (!ISIK_LISTE.includes(ozet)) return null;
+    const y=`isik/${ozet}/`, D=await (await geziGetir(y+'veri.json')).json(), dk=f=>isikResmi(y+f,url=>new Promise((ok,red)=>TL.load(url,t=>{ t.colorSpace=THREE.SRGBColorSpace; t.generateMipmaps=false; t.minFilter=THREE.LinearFilter; ok(t); },undefined,red)));
+    const [a,b,k,yi]=await Promise.all([dk('gun.jpg'),dk('lamba.jpg'),geziGetir(y+'kose.bin?'+D.zaman).then(r=>r.arrayBuffer()),D.yansi ? isikResmi(y+'yansi.jpg',url=>new Promise((ok,red)=>{ const i=new Image(); i.onload=()=>ok(i); i.onerror=red; i.src=url; })) : null]); if (yi) D.yansiIm=yi; D.tGun=a; D.tLamba=b; D.kose=new Uint8Array(k); return D; })().catch(e=>{ console.warn('Hazır ışık okunamadı',e); return null; }); ISIK.set(ozet,p); return p; }
 
 // Kesit ve çatı için malzemeleri boşta derle. Ayrı sahneye yalnız çizim
 // nesnelerinin görünür birer temsilcisi girer, etkin kat ve kamera değişmez.
@@ -6998,7 +7066,7 @@ const SAKURA_GIRIS={
     const ipEl=$('skIpucu');
     if (ipucuMetin!==null && ipEl.textContent!==ipucuMetin) ipEl.textContent=ipucuMetin;
     ipEl.style.opacity=ipucuOp.toFixed(2);
-    $('skAtla').style.display=(this.sahneHazir && this.aktif && !this.atlaniyor)?'inline-block':'none';
+    $('skAtla').style.display=(this.tekrarMi && this.sahneHazir && this.aktif && !this.atlaniyor)?'inline-block':'none';
   },
   yukGuncelle(oran,metin){
     this.yukOran=Math.max(this.yukOran,Math.min(1,oran));
@@ -7144,7 +7212,7 @@ const SAKURA_GIRIS={
       : 'Giriş Holü · Ana kapıya iniliyor…';
     const ipMetin=this.yolU<1
       ? 'Yol boyunca fareyle veya yön tuşlarıyla hafifçe çevrenize bakabilirsiniz'
-      : 'Sahneyi ağır ağır izleyebilir veya dilediğiniz an Atla’ya basabilirsiniz';
+      : this.tekrarMi ? 'Atla ile giriş kapısına geçebilirsiniz' : 'Kamera ana girişe doğru ilerliyor';
     const ipOp=kilit>.99 ? 0 : this.yolU<1 ? 1 : Math.max(0,.88*(1-_s3((s-.72)/.16)));
     if (this.zaman-this.hudZ>=.1){
       this.hudZ=this.zaman;
@@ -7154,7 +7222,7 @@ const SAKURA_GIRIS={
     if (this.yolU>=1 && this.havaS>=.9998 && this.yukTamam) this.bitir();
   },
   atlaIstegi(){
-    if (!this.aktif || this.atlaniyor) return;
+    if (!this.tekrarMi || !this.aktif || this.atlaniyor) return;
     if (this.kapiHazir || this.yukTamam){ this.bitir(); return; }
     this.atlaniyor=true;
     $('skAtla').style.display='none';
@@ -7190,7 +7258,15 @@ const SAKURA_GIRIS={
     const kutu=$('sakuraYukle'); if (kutu){ kutu.classList.add('bitti'); kutu.style.display='none'; }
   }
 };
-
+$('bIlkGiris').onclick=()=>{
+  if (SAKURA_GIRIS.aktif || !window.__hazir) return;
+  hareketKes();
+  for (const k in keys) keys[k]=false;
+  $('bIlkGiris').blur();
+  if (document.pointerLockElement) document.exitPointerLock();
+  SAKURA_SES.uyandir();
+  SAKURA_GIRIS.baslat(true);
+};
 $('skAtla').onclick=e=>{ e.stopPropagation(); SAKURA_GIRIS.atlaIstegi(); };
 addEventListener('pointerdown',e=>{
   if (!SAKURA_GIRIS.aktif || e.target.closest?.('#sakuraYukle')) return;
@@ -7353,7 +7429,9 @@ async function acilisiHazirla(){
     await bekle();
     e.style.display='none';
     performance.mark('sakura-ilk-kare');
+    // İlk görüntüden sonra sekmeyi kapatan kişi bir sonraki sefer doğrudan gezer.
     acilis.gir();
+    try { bellek.setItem(SAKURA_GIRIS.ANAHTAR,'1'); } catch {}
     SAKURA_SES.yukle();
     // İç mekân isteklerini geometri üretimiyle örtüştür.
     dokuHazir??=dokuBaslat(true);
@@ -7447,5 +7525,6 @@ async function acilisiHazirla(){
 try { await acilisiHazirla(); }
 catch(e){ console.error('Açılış tamamlanamadı:',e); $('load').textContent='Model hazırlanamadı. Lütfen sayfayı yenileyin.'; }
 
+bosta(()=>eskiSurumleriTemizle().catch(console.warn));
 </script>
 </body></html>
