@@ -4,11 +4,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="data:,">
+<link rel="preload" as="image" href="textures/acilis/masa-gece.webp" media="(min-aspect-ratio: 1/1)">
+<link rel="preload" as="image" href="textures/acilis/masa-safak.webp" media="(min-aspect-ratio: 1/1)">
+<link rel="preload" as="image" href="textures/acilis/tel-gece.webp" media="(max-aspect-ratio: 99/100)">
+<link rel="preload" as="image" href="textures/acilis/tel-safak.webp" media="(max-aspect-ratio: 99/100)">
 <title>Ankara Kur’an Eğitim Merkezi · Sanal Gezi</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0d1522;color:#f3eee4;font:15px/1.4 system-ui;overflow:hidden;user-select:none}
 #c{display:block;width:100vw;height:100dvh;touch-action:none}
-#load{position:fixed;inset:0;background:#0d1522;color:#f3eee4;display:flex;align-items:center;justify-content:center;z-index:5;font-weight:500;letter-spacing:.02em}
+#load{position:fixed;inset:0;background:#0d1a2d;color:#f3eee4;display:flex;align-items:center;justify-content:center;z-index:5;font-weight:500;letter-spacing:.02em}
 header,#hint,#toast,#pad{position:fixed;display:flex;align-items:center;gap:8px}
 header{top:max(16px,env(safe-area-inset-top));left:16px;right:16px;pointer-events:none;justify-content:space-between}
 #room,select,button,#hint,#toast{background:rgba(15,29,31,.9);border:1px solid #ffffff30;border-radius:14px;padding:11px 16px;box-shadow:0 3px 15px #0002;color:inherit;font:inherit}
@@ -42,163 +46,405 @@ select,button{pointer-events:auto;cursor:pointer;min-height:46px}
 <body>
 <style>
 #acilis{
-  --bg:#0d1522;--bg-ic:#152236;--ink:#f3eee4;--muted:rgba(243,238,228,.62);
-  --gold:#d6b24c;--gold-yum:rgba(214,178,76,.22);--gold-par:rgba(214,178,76,.68);
-  --pay:0;
-  position:fixed;inset:0;z-index:20;overflow:hidden;isolation:isolate;
-  display:grid;place-items:center;padding:clamp(24px,5vw,56px);
-  background:radial-gradient(ellipse 72% 62% at 50% 46%,var(--bg-ic) 0%,var(--bg) 68%,#090f19 100%);
-  color:var(--ink);
-  transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .65s cubic-bezier(.22,1,.36,1);
+  --bg:#0d1a2d;--ink:#f7f1e6;--muted:rgba(247,241,230,.76);
+  --gold:#e4bd79;--gold-yum:rgba(228,189,121,.28);--gold-par:rgba(228,189,121,.72);
+  --sakura:#f2b7c9;--pay:0;
+  --safak-tam:0%;--safak-yum:18%;
+  position:fixed;inset:0;z-index:80;overflow:hidden;isolation:isolate;
+  background:var(--bg);color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  transition:opacity .75s cubic-bezier(.22,1,.36,1),transform .75s cubic-bezier(.22,1,.36,1);
 }
-#acilis.bitti{opacity:0;transform:scale(1.015);pointer-events:none}
-#acilis:before{
-  content:"";position:fixed;inset:0;pointer-events:none;opacity:.045;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' fill='%23ffffff'/%3E%3C/svg%3E");
+#acilis.bitti{opacity:0;transform:scale(1.03);pointer-events:none}
+
+/* Flow 2K piksel eşleşmeli ikiz katmanlar */
+.acilis-flow-wrap{
+  position:absolute;inset:-1.5%;overflow:hidden;
+  transform:translate3d(var(--px,0px),var(--py,0px),0) scale(calc(1.045 - var(--pay)*0.045));
+  will-change:transform;
 }
-.cerceve{
-  position:fixed;inset:clamp(14px,2.8vw,32px);pointer-events:none;
-  border:1px solid var(--gold-yum);
-  box-shadow:inset 0 0 60px rgba(0,0,0,.38);
+.acilis-katman{position:absolute;inset:0;width:100%;height:100%;display:block}
+.acilis-katman img{
+  width:100%;height:100%;object-fit:cover;object-position:center 58%;
+  display:block;user-select:none;-webkit-user-drag:none;
 }
-.cerceve i{
-  position:absolute;width:14px;height:14px;border-color:var(--gold-par);border-style:solid;border-width:0;
+.acilis-gece{
+  background-size:cover;background-position:center 58%;
+  background-image:url("data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAADwBACdASogABIAPs1SoUynpKMiN/qoAPAZiWMArj07gvZFcVSjc4W5WgQ3NfYJsQAA/s1o0tRh/WCHVWSW7mFy3vp8IrhPu3+vZFmWB8gmU3HQioEslsNEa8TWkOD6+XIC4/9y5DcDo2DNHbc5jTKJktxtTIgjwKdLiIu22BgbaybMY9UYhiYAAAA=");
 }
-.cerceve i:nth-child(1){top:-1px;left:-1px;border-top-width:1.5px;border-left-width:1.5px}
-.cerceve i:nth-child(2){top:-1px;right:-1px;border-top-width:1.5px;border-right-width:1.5px}
-.cerceve i:nth-child(3){bottom:-1px;left:-1px;border-bottom-width:1.5px;border-left-width:1.5px}
-.cerceve i:nth-child(4){bottom:-1px;right:-1px;border-bottom-width:1.5px;border-right-width:1.5px}
-.kart{
-  position:relative;z-index:1;width:min(440px,100%);
-  display:flex;flex-direction:column;align-items:center;text-align:center;
+.acilis-safak{
+  -webkit-mask-image:linear-gradient(to top,#000 0%,#000 var(--safak-tam),transparent var(--safak-yum));
+  mask-image:linear-gradient(to top,#000 0%,#000 var(--safak-tam),transparent var(--safak-yum));
+  will-change:-webkit-mask-image,mask-image;
 }
-.kat-iz{
-  width:52px;padding:10px 11px;margin-bottom:clamp(22px,4vh,34px);
-  border:1px solid var(--gold-yum);background:rgba(7,12,20,.55);
-  box-shadow:inset 0 2px 10px rgba(0,0,0,.45);
-  display:flex;flex-direction:column-reverse;gap:4px;
+.acilis-sicak-parlama{
+  position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 68% 36% at 50% 66%,rgba(248,196,138,.26),rgba(232,148,128,.07) 48%,transparent 75%);
+  opacity:calc(var(--pay) * .80);
+  mix-blend-mode:screen;
 }
-.kat-iz span{
-  display:block;height:2px;width:100%;
-  background:rgba(243,238,228,.13);
-  transition:background .35s ease,box-shadow .35s ease;
+.acilis-okuma-golge{
+  position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to bottom,rgba(10,20,36,.60) 0%,rgba(10,20,36,.18) 26%,transparent 48%,transparent 72%,rgba(9,17,30,.60) 100%);
 }
-.kat-iz span.acik{
-  background:var(--gold);
-  box-shadow:0 0 8px rgba(214,178,76,.45);
+#acilisEfektCanvas{
+  position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;
 }
-.ust-ad{
-  display:flex;align-items:center;gap:14px;margin:0 0 12px;
-  font:600 11px/1 system-ui,-apple-system,sans-serif;
+
+/* Washi kâğıt dokusu + ince ahşap baskı çerçevesi */
+.acilis-washi{
+  position:absolute;inset:0;pointer-events:none;opacity:.04;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' fill='%23fff8ee'/%3E%3C/svg%3E");
+}
+.acilis-cerceve{
+  position:absolute;inset:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
+  pointer-events:none;border:1px solid var(--gold-yum);
+}
+.acilis-cerceve i{position:absolute;width:13px;height:13px;border:0 solid var(--gold-par)}
+.acilis-cerceve i:nth-child(1){top:-1px;left:-1px;border-top-width:1.5px;border-left-width:1.5px}
+.acilis-cerceve i:nth-child(2){top:-1px;right:-1px;border-top-width:1.5px;border-right-width:1.5px}
+.acilis-cerceve i:nth-child(3){bottom:-1px;left:-1px;border-bottom-width:1.5px;border-left-width:1.5px}
+.acilis-cerceve i:nth-child(4){bottom:-1px;right:-1px;border-bottom-width:1.5px;border-right-width:1.5px}
+
+/* Üst tipografi — altın kutusuz, sakin çivit gökyüzünde */
+.acilis-ust{
+  position:absolute;top:max(clamp(28px,5.8vh,64px),calc(env(safe-area-inset-top) + 22px));
+  left:20px;right:20px;z-index:4;text-align:center;pointer-events:none;
+  text-shadow:0 2px 26px rgba(7,14,26,.78),0 1px 4px rgba(7,14,26,.85);
+}
+.acilis-sehir{
+  display:inline-flex;align-items:center;gap:12px;margin:0 0 10px;
+  font:600 10.5px/1 system-ui,-apple-system,sans-serif;
   letter-spacing:.34em;text-indent:.34em;color:var(--gold);text-transform:uppercase;
 }
-.ust-ad:before,.ust-ad:after{content:"";width:28px;height:1px;background:var(--gold-par)}
+.acilis-sehir:before,.acilis-sehir:after{content:"";width:26px;height:1px;background:var(--gold-par)}
 #acilis h1{
   margin:0;
-  font:400 clamp(26px,4.4vw,38px)/1.18 Georgia,"Iowan Old Style","Times New Roman",serif;
+  font:400 clamp(27px,4.5vw,44px)/1.12 Georgia,"Iowan Old Style","Times New Roman",serif;
   letter-spacing:-.01em;color:var(--ink);
 }
-.alt-ad{
-  margin:10px 0 clamp(28px,5.2vh,44px);
-  font:500 11.5px/1.4 system-ui,-apple-system,sans-serif;
-  letter-spacing:.22em;text-indent:.22em;color:var(--muted);text-transform:uppercase;
+.acilis-alt-ad{
+  margin:9px 0 0;
+  font:500 11px/1.35 system-ui,-apple-system,sans-serif;
+  letter-spacing:.23em;text-indent:.23em;color:var(--muted);text-transform:uppercase;
 }
-.ilerleme{width:min(320px,100%)}
-.ray{
-  height:2px;width:100%;background:rgba(243,238,228,.14);overflow:hidden;position:relative;
+
+/* Alt güvenli alan (safe-area) durum paneli — 11 kat ışığı + sakura→altın ray */
+.acilis-alt{
+  position:absolute;left:50%;bottom:max(clamp(18px,3.8vh,38px),calc(env(safe-area-inset-bottom) + 14px));
+  transform:translateX(-50%);z-index:6;
+  width:min(490px,calc(100vw - 28px));
+  padding:13px 17px 12px;border-radius:16px;
+  background:linear-gradient(145deg,rgba(11,21,37,.76),rgba(19,28,44,.62));
+  border:1px solid rgba(242,202,174,.28);
+  box-shadow:0 16px 44px rgba(4,9,18,.48),inset 0 1px 0 rgba(255,255,255,.12);
+  backdrop-filter:blur(14px) saturate(135%);-webkit-backdrop-filter:blur(14px) saturate(135%);
 }
-.dolgu{
-  height:100%;width:calc(var(--pay)*100%);
-  background:linear-gradient(90deg,#b48b32,#e5c56f);
-  transition:width .42s cubic-bezier(.22,1,.36,1);
+.acilis-kat-satir{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:9px}
+.acilis-kat-iz{display:flex;align-items:flex-end;gap:4px;height:14px;flex:1}
+.acilis-kat-iz span{
+  flex:1;height:5px;border-radius:2px;background:rgba(247,241,230,.15);
+  transition:background .35s ease,box-shadow .35s ease,height .35s ease;
 }
-.durum-satir{
-  display:flex;justify-content:space-between;align-items:baseline;gap:12px;
-  margin-top:12px;font-size:13px;line-height:1.4;
+.acilis-kat-iz span.acik{
+  height:11px;
+  background:linear-gradient(to top,#cf8e48,#f6d28a);
+  box-shadow:0 0 9px rgba(246,210,138,.55);
 }
-#bilgi{color:var(--muted);text-align:left}
+.acilis-kat-etiket{
+  font:600 10px/1 system-ui,-apple-system,sans-serif;letter-spacing:.12em;
+  color:rgba(247,241,230,.66);text-transform:uppercase;white-space:nowrap;
+}
+.acilis-ray{position:relative;height:3px;width:100%;border-radius:999px;background:rgba(247,241,230,.16);overflow:hidden}
+.acilis-dolgu{
+  height:100%;width:calc(var(--pay)*100%);border-radius:999px;
+  background:linear-gradient(90deg,#d98aa3 0%,#f4c7d6 48%,#f1cb84 100%);
+  box-shadow:0 0 12px rgba(244,199,214,.68);
+}
+.acilis-durum-satir{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  margin-top:9px;font-size:12.5px;line-height:1.35;
+}
+#bilgi{color:rgba(247,241,230,.85);text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.acilis-sag{display:flex;align-items:center;gap:8px;flex:none}
 #yuzde{
-  color:var(--gold);font-weight:600;font-size:12.5px;letter-spacing:.04em;
+  color:#f8d99a;font-weight:600;font-size:12.5px;letter-spacing:.03em;
   font-variant-numeric:tabular-nums;white-space:nowrap;
 }
+#acilisGir{
+  display:none;appearance:none;border:1px solid rgba(244,199,214,.48);
+  background:rgba(244,199,214,.16);color:#fff6f9;
+  font:600 11.5px/1 system-ui,-apple-system,sans-serif;
+  padding:6px 11px;border-radius:999px;cursor:pointer;min-height:26px;white-space:nowrap;
+  transition:background .2s,border-color .2s;
+}
+#acilisGir:hover{background:rgba(244,199,214,.30);border-color:rgba(244,199,214,.8)}
+#acilisGir.hazir{display:inline-flex;align-items:center}
 #yenile{
-  display:inline-block;margin-top:20px;padding:8px 18px;
+  display:inline-block;margin-top:12px;padding:7px 16px;border-radius:999px;
   border:1px solid var(--gold-par);color:var(--gold);text-decoration:none;
-  font-size:13px;letter-spacing:.04em;transition:background .2s,color .2s;
+  font-size:12.5px;letter-spacing:.03em;transition:background .2s,color .2s;
 }
 #yenile:hover{background:var(--gold);color:var(--bg)}
-#yenile[hidden],.sorun .ray,.sorun #yuzde{display:none}
-.sorun .durum-satir{justify-content:center}
-.sorun #bilgi{text-align:center;color:var(--ink)}
-@media(max-height:480px){
-  .kat-iz{display:none}
-  .alt-ad{margin-bottom:20px}
+#yenile[hidden],.sorun .acilis-ray,.sorun .acilis-kat-satir,.sorun #yuzde,.sorun #acilisGir{display:none}
+.sorun .acilis-durum-satir{justify-content:center}
+.sorun #bilgi{text-align:center;white-space:normal;color:var(--ink)}
+
+/* Telefon uyarlaması */
+@media(max-aspect-ratio:99/100){
+  .acilis-gece{
+    background-image:url("data:image/webp;base64,UklGRhABAABXRUJQVlA4IAQBAAAwBwCdASogADkAPtlSpUyoJCOiM/ZtUQAbCWMAvRQ+iuYCxWiihC33lyWtL/U5qUvEuttp6/QAZBK2k556EwQhRgAA/u4T3+6WMG/kU6meEzzoPd8jr9Uxx/VVLTZWAIvayRcbN3CaG49l4yH/cZTMJSzKs9vn95i9fUOb5vmi36qxRMegy3Zd6lZiWyGeBUvHv7afbLTD+MlKz7e1+9dS7+U9ywObbDaBxX4Zk/sIt0QmnFmV/HRTUydDag6wh9PPsg4o0/XPAmVwoK/okzcjjg77eC547b9I/y/VmehFJLc8n2MJYjwFYC/q/vZzYFGN/Vkg1qfSlZx9pc/WG6fpCrAAAA==");
+  }
+  .acilis-katman img{object-position:center 60%}
+  .acilis-ust{top:max(clamp(46px,8.5vh,88px),calc(env(safe-area-inset-top) + 34px))}
+  .acilis-alt{padding:11px 14px;width:calc(100vw - 24px)}
+}
+@media(max-height:500px){
+  .acilis-ust{top:20px}
+  .acilis-kat-satir{display:none}
 }
 @media(prefers-reduced-motion:reduce){
   #acilis,#acilis *{animation:none!important;transition:none!important}
+  .acilis-safak{-webkit-mask-image:none!important;mask-image:none!important}
 }
 </style>
+
 <div id="acilis" aria-live="polite">
-  <div class="cerceve" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-  <div class="kart">
-    <div class="kat-iz" aria-hidden="true">
-      <span></span><span></span><span></span><span></span><span></span><span></span>
-      <span></span><span></span><span></span><span></span><span></span>
-    </div>
-    <p class="ust-ad">Ankara</p>
+  <div class="acilis-flow-wrap" aria-hidden="true">
+    <picture class="acilis-katman acilis-gece">
+      <source media="(max-aspect-ratio: 99/100)" srcset="textures/acilis/tel-gece.webp">
+      <img src="textures/acilis/masa-gece.webp" alt="" decoding="async" fetchpriority="high">
+    </picture>
+    <picture class="acilis-katman acilis-safak">
+      <source media="(max-aspect-ratio: 99/100)" srcset="textures/acilis/tel-safak.webp">
+      <img src="textures/acilis/masa-safak.webp" alt="" decoding="async" fetchpriority="high">
+    </picture>
+    <div class="acilis-sicak-parlama"></div>
+  </div>
+  <canvas id="acilisEfektCanvas" aria-hidden="true"></canvas>
+  <div class="acilis-okuma-golge" aria-hidden="true"></div>
+  <div class="acilis-washi" aria-hidden="true"></div>
+  <div class="acilis-cerceve" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+  <div class="acilis-ust">
+    <p class="acilis-sehir">Ankara</p>
     <h1>Kur’an Eğitim Merkezi</h1>
-    <p class="alt-ad">Üç Boyutlu Sanal Gezi</p>
-    <div class="ilerleme">
-      <div class="ray"><div class="dolgu"></div></div>
-      <div class="durum-satir">
-        <span id="bilgi" role="status">Gezi hazırlanıyor…</span>
+    <p class="acilis-alt-ad">Üç Boyutlu Sanal Gezi</p>
+  </div>
+
+  <div class="acilis-alt">
+    <div class="acilis-kat-satir">
+      <div class="acilis-kat-iz" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <span class="acilis-kat-etiket" id="acilisKatEtiket">11 Kat</span>
+    </div>
+    <div class="acilis-ray"><div class="acilis-dolgu"></div></div>
+    <div class="acilis-durum-satir">
+      <span id="bilgi" role="status">Gezi hazırlanıyor…</span>
+      <div class="acilis-sag">
         <span id="yuzde">%0</span>
+        <button id="acilisGir" type="button">Geziye Gir ›</button>
       </div>
     </div>
     <a id="yenile" href="" hidden>Tekrar dene</a>
   </div>
 </div>
+
 <script>
 const acilis=(()=>{
   const el=document.getElementById('acilis'),
         bilgi=document.getElementById('bilgi'),
         yuzde=document.getElementById('yuzde'),
-        katlar=el.querySelectorAll('.kat-iz span');
+        girBtn=document.getElementById('acilisGir'),
+        katEtiket=document.getElementById('acilisKatEtiket'),
+        katlar=el.querySelectorAll('.acilis-kat-iz span'),
+        efektCanvas=document.getElementById('acilisEfektCanvas');
+
   const TOPLAM=11;
-  let adim=0,bitti=false;
+  const azHareket=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const q=new URLSearchParams(location.search);
+  let adim=0,gercekPay=0,gorunurPay=0,bitti=false,hazir=false,tekrarCB=null;
+  let tekrarAktif=false,tekrarT=0,acilisBas=performance.now();
+  let raf=0,sonTs=0,ptrX=0,ptrY=0,smX=0,smY=0;
+  let onizlemeKipi=q.get('acilis')==='1';
+
+  const eCtx=efektCanvas.getContext('2d');
+  let eW=1280,eH=720,eDpr=1;
+  const yaprakSayi=window.innerWidth<720?20:36;
+  const yapraklar=Array.from({length:yaprakSayi},()=>({
+    x:Math.random(),y:Math.random(),
+    vx:-0.014-Math.random()*0.018,vy:0.02+Math.random()*0.025,
+    s:3.2+Math.random()*4.4,rot:Math.random()*Math.PI*2,vr:(Math.random()-.5)*1.2,
+    ph:Math.random()*Math.PI*2,ton:Math.random(),al:0.65+Math.random()*0.3
+  }));
+  const zerreler=Array.from({length:26},()=>({
+    x:0.12+Math.random()*0.76,y:0.35+Math.random()*0.58,
+    vy:0.012+Math.random()*0.018,r:0.9+Math.random()*1.6,ph:Math.random()*Math.PI*2
+  }));
+
+  function boyutla(){
+    eW=Math.max(320,innerWidth); eH=Math.max(320,innerHeight);
+    eDpr=Math.min(2,devicePixelRatio||1);
+    efektCanvas.width=Math.round(eW*eDpr); efektCanvas.height=Math.round(eH*eDpr);
+    eCtx.setTransform(eDpr,0,0,eDpr,0,0);
+  }
+  function hudUygula(p){
+    const pct=Math.max(0,Math.min(100,Math.round(p*100)));
+    el.style.setProperty('--pay',p.toFixed(4));
+    const sTam=Math.max(0,Math.min(100,(p*125-18)));
+    el.style.setProperty('--safak-tam',sTam.toFixed(1)+'%');
+    el.style.setProperty('--safak-yum',Math.min(125,sTam+32).toFixed(1)+'%');
+    yuzde.textContent='%'+pct;
+    const acikKat=Math.min(TOPLAM,Math.round(p*TOPLAM));
+    katlar.forEach((s,i)=>s.classList.toggle('acik',i<acikKat));
+    katEtiket.textContent=acikKat<=0?'Hazırlanıyor':acikKat>=TOPLAM?'11 / 11 Kat':`${acikKat} / 11 Kat`;
+  }
+  function efektCiz(dt,p){
+    eCtx.clearRect(0,0,eW,eH);
+    const t=performance.now()*0.001;
+    if (p>0.40){
+      const aM=Math.min(1,(p-0.40)/0.45);
+      for (const z of zerreler){
+        z.y-=z.vy*dt; if (z.y<0.24) z.y=0.95;
+        const tw=0.35+0.65*Math.sin(t*1.9+z.ph);
+        eCtx.fillStyle=`rgba(255,226,158,${(aM*tw*0.5).toFixed(3)})`;
+        eCtx.beginPath(); eCtx.arc(z.x*eW+Math.sin(t+z.ph)*12,z.y*eH,z.r,0,Math.PI*2); eCtx.fill();
+      }
+    }
+    for (const y of yapraklar){
+      y.x+=y.vx*dt; y.y+=y.vy*dt; y.rot+=y.vr*dt; y.ph+=dt*2.1;
+      if (y.x<-0.06) y.x=1.06;
+      if (y.y>1.06){ y.y=-0.05; y.x=Math.random(); }
+      const tilt=Math.cos(y.ph*1.25);
+      eCtx.save();
+      eCtx.translate(y.x*eW,y.y*eH);
+      eCtx.rotate(y.rot+Math.sin(y.ph)*0.45);
+      eCtx.scale(1,Math.max(0.3,Math.abs(tilt)));
+      const s=y.s;
+      eCtx.globalAlpha=y.al*(0.65+p*0.35);
+      eCtx.fillStyle=y.ton<0.35?'#e298b0':y.ton<0.75?'#f6c7d6':'#fff2f6';
+      eCtx.beginPath();
+      eCtx.moveTo(0,s*.9);
+      eCtx.bezierCurveTo(-s*.9,s*.32,-s*.76,-s*.7,-s*.18,-s*.86);
+      eCtx.lineTo(0,-s*.54);
+      eCtx.lineTo(s*.18,-s*.86);
+      eCtx.bezierCurveTo(s*.76,-s*.7,s*.9,s*.32,0,s*.9);
+      eCtx.closePath(); eCtx.fill();
+      eCtx.restore();
+    }
+  }
+  function kapat(){
+    if (bitti) return;
+    bitti=true;
+    cancelAnimationFrame(raf);
+    clearTimeout(sure);
+    el.classList.add('bitti');
+    const cb=tekrarCB; tekrarCB=null;
+    setTimeout(()=>{
+      el.style.display='none';
+      if (cb) cb();
+    },760);
+  }
+  function dongu(ts){
+    if (bitti) return;
+    const dt=sonTs?Math.min(0.05,(ts-sonTs)/1000):0.016;
+    sonTs=ts;
+
+    smX+=(ptrX-smX)*0.07; smY+=(ptrY-smY)*0.07;
+    el.style.setProperty('--px',(smX*-12).toFixed(2)+'px');
+    el.style.setProperty('--py',(smY*-8).toFixed(2)+'px');
+
+    const koreografiSure=4.4;
+    if (tekrarAktif){
+      tekrarT+=dt;
+      gorunurPay=Math.min(1,tekrarT/koreografiSure);
+      bilgi.textContent=gorunurPay<0.30?'Şafak öncesi mavi saat…':gorunurPay<0.74?'11 kat şafakla aydınlanıyor…':'Bahar şafağı tamamlanıyor…';
+      if (gorunurPay>=1 && !onizlemeKipi){ tekrarAktif=false; kapat(); return; }
+    } else {
+      const gecen=(ts-acilisBas)/1000;
+      const zamanPay=Math.min(1,gecen/koreografiSure);
+      const hedef=hazir?(onizlemeKipi?zamanPay:Math.min(1,Math.max(gorunurPay,zamanPay))):Math.min(gercekPay,Math.max(0.08,zamanPay));
+      gorunurPay+=(hedef-gorunurPay)*Math.min(1,dt*4.5);
+      if (Math.abs(hedef-gorunurPay)<0.004) gorunurPay=hedef;
+      if (hazir && gorunurPay>=0.995 && !onizlemeKipi){
+        hudUygula(1);
+        kapat();
+        return;
+      }
+      if (hazir && onizlemeKipi && gorunurPay>=0.995){
+        girBtn.classList.add('hazir');
+        bilgi.textContent='Hazır · Ankara Kur’an Eğitim Merkezi';
+      }
+    }
+
+    hudUygula(gorunurPay);
+    if (!azHareket) efektCiz(dt,gorunurPay);
+    raf=requestAnimationFrame(dongu);
+  }
+
   function ilerle(n,yazi){
-    if(bitti || n<=adim)return;
+    if (bitti || n<=adim) return;
     adim=Math.min(TOPLAM,n);
-    if(yazi)bilgi.textContent=yazi;
-    const pay=adim/TOPLAM;
-    el.style.setProperty('--pay',pay);
-    yuzde.textContent='%'+Math.round(pay*100);
-    katlar.forEach((s,i)=>s.classList.toggle('acik',i<adim));
+    gercekPay=adim/TOPLAM;
+    if (yazi && !tekrarAktif) bilgi.textContent=yazi;
   }
   function hata(){
-    if(bitti)return;
+    if (bitti) return;
     bitti=true;
+    cancelAnimationFrame(raf);
     el.classList.add('sorun');
     bilgi.textContent='Gezi yüklenemedi. Bağlantınızı ve tarayıcınızı kontrol edin.';
     document.getElementById('yenile').hidden=false;
   }
   function gir(){
-    if(bitti)return;
-    ilerle(TOPLAM,'Hazır');
-    bitti=true;
+    if (hazir) return;
+    hazir=true;
+    ilerle(TOPLAM,'Hazır · Şafak tamamlanıyor');
     clearTimeout(sure);
-    document.getElementById('kat').disabled=false;
-    document.getElementById('bIlkGiris').disabled=false;
-    setTimeout(()=>{
-      el.classList.add('bitti');
-      setTimeout(()=>el.remove(),700);
-    },120);
+    const k=document.getElementById('kat'); if (k) k.disabled=false;
+    const b=document.getElementById('bIlkGiris'); if (b) b.disabled=false;
+    girBtn.classList.add('hazir');
+    if (azHareket && !onizlemeKipi){ hudUygula(1); kapat(); }
   }
-  addEventListener('unhandledrejection',e=>{if(!window.__hazir && e.reason instanceof Error)hata()});
-  const sure=setTimeout(()=>{if(!bitti){bilgi.textContent='Yükleme beklenenden uzun sürüyor…';document.getElementById('yenile').hidden=false}},45000);
-  addEventListener('error',e=>{if(e.message)hata()});
+  function tekrarOynat(onDone){
+    bitti=false; tekrarAktif=true; tekrarT=0; gorunurPay=0; sonTs=0;
+    tekrarCB=typeof onDone==='function'?onDone:null;
+    el.classList.remove('bitti','sorun');
+    el.style.display='block';
+    document.getElementById('yenile').hidden=true;
+    girBtn.classList.toggle('hazir',hazir);
+    boyutla();
+    cancelAnimationFrame(raf);
+    raf=requestAnimationFrame(dongu);
+  }
+  function _onizle(p){
+    cancelAnimationFrame(raf);
+    onizlemeKipi=true; tekrarAktif=false; bitti=false; gorunurPay=p; gercekPay=p;
+    el.style.display='block'; el.classList.remove('bitti');
+    boyutla(); hudUygula(p); efektCiz(0.016,p);
+  }
+
+  girBtn.onclick=()=>{ onizlemeKipi=false; tekrarAktif=false; kapat(); };
+  addEventListener('resize',boyutla);
+  addEventListener('pointermove',e=>{
+    ptrX=(e.clientX/Math.max(1,innerWidth))*2-1;
+    ptrY=(e.clientY/Math.max(1,innerHeight))*2-1;
+  },{passive:true});
+  addEventListener('keydown',e=>{
+    if (e.key==='Escape' && !bitti && hazir){ onizlemeKipi=false; tekrarAktif=false; kapat(); }
+  });
+  addEventListener('unhandledrejection',e=>{ if (!window.__hazir && e.reason instanceof Error) hata(); });
+  addEventListener('error',e=>{ if (e.message && !window.__hazir) hata(); });
+  const sure=setTimeout(()=>{ if (!bitti && !hazir){ bilgi.textContent='Yükleme beklenenden uzun sürüyor…'; document.getElementById('yenile').hidden=false; } },45000);
+
+  boyutla();
+  hudUygula(0.06);
+  raf=requestAnimationFrame(dongu);
   ilerle(1,'Gezi başlatılıyor…');
-  return {ilerle,hata,gir};
+
+  return { ilerle, hata, gir, tekrarOynat, _onizle };
 })();
 </script>
 
@@ -266,7 +512,7 @@ body.sakura-giris :is(header,#pad,#cross,#hint,#toast){display:none!important}
 
 <script type="module">
 // Ana sayfa her yayında güncel dosya imzalarını taşır. Yalnız istenen veriyi sakla.
-const imzalar = {"isik/2bca09dfa97b6ae5/gun.jpg":"956ee22be3f57ed099b6","isik/2bca09dfa97b6ae5/kose.bin":"a6dea1879a4112ddf0b3","isik/2bca09dfa97b6ae5/lamba.jpg":"c3127ba4000c2c12e51b","isik/2bca09dfa97b6ae5/veri.json":"eea501f4184ff9611cca","isik/2bca09dfa97b6ae5/yansi.jpg":"39bfaaa4d4e3e0c16577","isik/4ec8d5e3494d4fdd/gun.jpg":"1b97c38cf2e02572329e","isik/4ec8d5e3494d4fdd/kose.bin":"1207c344a1e0ee60bd39","isik/4ec8d5e3494d4fdd/lamba.jpg":"c0d0d4cb9a712125e271","isik/4ec8d5e3494d4fdd/veri.json":"7e5a620cf528f346df2b","isik/4ec8d5e3494d4fdd/yansi.jpg":"f71bd3be03e322ab38a9","isik/4ff525bfbd520847/gun.jpg":"0142fa4bab98a9e52ad2","isik/4ff525bfbd520847/kose.bin":"8109ca92ebfba3803ed6","isik/4ff525bfbd520847/lamba.jpg":"621ea8ec92d0aedc71e4","isik/4ff525bfbd520847/veri.json":"2f4cb7fead160d93f431","isik/4ff525bfbd520847/yansi.jpg":"34ff5ceb9aef8c636aae","isik/86d7abac10a7ace8/gun.jpg":"218f2a497e1e136ad29a","isik/86d7abac10a7ace8/kose.bin":"5114e787d2ecea32db98","isik/86d7abac10a7ace8/lamba.jpg":"d2886c2823f8aa3b2118","isik/86d7abac10a7ace8/veri.json":"c5b5be5f53f096b53642","isik/86d7abac10a7ace8/yansi.jpg":"067d7d2a581c2cb6732f","isik/f36c318ea412ca26/gun.jpg":"08b035bc7af14f6c7400","isik/f36c318ea412ca26/kose.bin":"a72d2950dce20fe8e9b0","isik/f36c318ea412ca26/lamba.jpg":"687a76c4a5191453be91","isik/f36c318ea412ca26/veri.json":"ad1a2372de130f07f9b8","isik/f36c318ea412ca26/yansi.jpg":"d7300bfbb68be6cdd2cf","isik/liste.json":"676796d663a5d669afc3","models/araclar/clio.glb":"8c4ed2a7cc5d76077451","models/araclar/corolla.glb":"2756549e7d829ac68fd2","models/araclar/doblo.glb":"2e3388dd5384e0888070","models/araclar/duster.glb":"015fa5b09a65704d4168","models/araclar/golf7.glb":"dbad7a8a3ae43b915752","models/araclar/jazz.glb":"03d9a241cbb6288c2b01","models/araclar/megane1.glb":"0c3fc44e96d79aed0abd","models/araclar/octavia.glb":"bf6c6c86a1bd2a4eac52","models/araclar/p3008.glb":"6cbfd878c67f46cbfbd5","models/araclar/passat.glb":"f7af2882639945041ba5","models/araclar/polo.glb":"c91c04312f8b73223c3e","models/araclar/sprinter.glb":"9444c72491191c4964e1","models/araclar/superb.glb":"1ad6a90b703aed9b9709","models/sakura.bin":"c09799d2a87e81bfe8c3","ses/sakura-yolu.mp3":"d8af07e2ef5f4b61426c","textures/asphalt_02/diff.jpg":"1aa5ce99f58a625c71d4","textures/asphalt_02/nor.jpg":"42a1c381b53204e83a98","textures/asphalt_02/rough.jpg":"0a10ebe66c1e8df091c9","textures/beige_wall_001/diff.jpg":"222d4d2e7d5c425c97e5","textures/beige_wall_001/nor.jpg":"7f5cbecd6766f44034f3","textures/beige_wall_001/rough.jpg":"a76e2307d8ec47d1be1d","textures/cevre/dal.webp":"85dc6b44c2ea508725e6","textures/cevre/malzeme-n.jpg":"ee896ea4cb58cfabf410","textures/cevre/malzeme.jpg":"b037385bf350a505c878","textures/cevre/on-kabartma.jpg":"b86b2ea1470c435d4fb2","textures/cevre/on-ufuk.jpg":"084edb69d8d047ff9437","textures/cevre/ufuk.jpg":"5868f06affdbc97f9c6f","textures/cevre/yaprak.webp":"338e059e0ba6bf4bfe08","textures/cevre/zemin-tur.png":"79297539e3240b91e46d","textures/cevre/zemin.jpg":"05af0488e8358edd07dd","textures/cevre/zemin.json":"5a842b4b3834ca8a0e6f","textures/clay_plaster/diff.jpg":"82e43c68bddebb55a185","textures/clay_plaster/nor.jpg":"359f814292005ab16be8","textures/clay_plaster/rough.jpg":"e91a6238456b54a82dbf","textures/clay_roof_tiles_02/diff.jpg":"227a062b38b170e02c27","textures/clay_roof_tiles_02/nor.jpg":"1548d3ebce335a4590d9","textures/clay_roof_tiles_02/rough.jpg":"6d7596c4f3644ac50237","textures/concrete_floor_worn_001/diff.jpg":"e29b45cdcd6d02fae3c0","textures/concrete_floor_worn_001/nor.jpg":"3b782137e34d63fd59b2","textures/concrete_floor_worn_001/rough.jpg":"b904992f0d75da2c41ed","textures/crepe_georgette/diff.jpg":"5aacc2bbc60b7d0fec63","textures/crepe_georgette/nor.jpg":"dfa6c138f5d9a68c0577","textures/crepe_georgette/rough.jpg":"0e47dd3d5ff713bd5c79","textures/gok/kloofendal_overcast_puresky.jpg":"ad458317585921c4b4a0","textures/grey_oak_veneer_01/diff.jpg":"e2c51941364cdbdcf86a","textures/grey_oak_veneer_01/nor.jpg":"dda6171acf2aedf66d28","textures/grey_oak_veneer_01/rough.jpg":"9d3af870e4b49f093c32","textures/laminate_floor_02/diff.jpg":"c112a8fb107d8600a297","textures/laminate_floor_02/nor.jpg":"ec501e1c76269cabc164","textures/laminate_floor_02/rough.jpg":"4328a84c7986d2bf6bed","textures/leather_white/diff.jpg":"108bb4bdc0471e09d156","textures/leather_white/nor.jpg":"51bdac4b76da70dc54c2","textures/leather_white/rough.jpg":"08257c23199ec87626b6","textures/mocha_oak_veneer/diff.jpg":"8f3a54d470b917b5297c","textures/mocha_oak_veneer/nor.jpg":"30808ae99f182e4b49b3","textures/mocha_oak_veneer/rough.jpg":"8406d9c16c5630eaf83e","textures/oak_veneer_01/diff.jpg":"c14681f72f59f17bff56","textures/oak_veneer_01/nor.jpg":"1297acf7b4476d5ccd83","textures/oak_veneer_01/rough.jpg":"2d2477a3041cff9e9348","textures/velour_velvet/diff.jpg":"5f397db48c0a37bddd39","textures/velour_velvet/nor.jpg":"046c92c48c1cb36656d3","textures/velour_velvet/rough.jpg":"e5eb20533bc22a4b9c47","textures/white_oak_veneer/diff.jpg":"8fdec14fd3c06de90769","textures/white_oak_veneer/nor.jpg":"9e8dd65e443d92107caa","textures/white_oak_veneer/rough.jpg":"a8670e80f203bd031ac3","textures/white_plaster_02/diff.jpg":"a1ebbe091bd1ae93d2ab","textures/white_plaster_02/nor.jpg":"eb572ca3630d5bfde72e","textures/white_plaster_02/rough.jpg":"4ff1fe957cd161b07f72","textures/yurt-antrasit/diff.jpg":"b1f9d831244bea69378d","textures/yurt-antrasit/nor.jpg":"76f9ad3ceaf66a687fba","textures/yurt-antrasit/rough.jpg":"3a4fc316da5907f27465","textures/yurt-arazi/diff.jpg":"bc823d4de166ecd29a3d","textures/yurt-arazi/nor.jpg":"1c4389c604423d5de749","textures/yurt-arazi/rough.jpg":"cdd434418b99b223c452","textures/yurt-boya/diff.jpg":"bdb6940c4af9651ac47c","textures/yurt-boya/nor.jpg":"0e4458a1aed65f94dab2","textures/yurt-boya/rough.jpg":"85cf6dc2252958aad8d4","textures/yurt-ekose/diff.jpg":"eea6dfd40beddd50c969","textures/yurt-ekose/nor.jpg":"a2f0e11d2dfd55e6e02e","textures/yurt-ekose/rough.jpg":"1e697cc2fbd370d2ba3b","textures/yurt-fayans/diff.jpg":"d758f1dd4743a55afe5e","textures/yurt-fayans/nor.jpg":"dd3e9448be17d9bed24c","textures/yurt-fayans/rough.jpg":"f497da07aa64f964ccd6","textures/yurt-halibej/diff.jpg":"4d266dcc9d85fd9a4d60","textures/yurt-halibej/nor.jpg":"4aa6f9d8039dc3a89fef","textures/yurt-halibej/rough.jpg":"89a9bcba5c9464d52d57","textures/yurt-halikaro/diff.jpg":"0b21994c4be9e7f85da5","textures/yurt-halikaro/nor.jpg":"bf0c8d31a33875e633cd","textures/yurt-halikaro/rough.jpg":"1e697cc2fbd370d2ba3b","textures/yurt-kahvemermer/diff.jpg":"79f2bd5716cb22e48ca9","textures/yurt-kahvemermer/nor.jpg":"c96e8f9af8f14571396a","textures/yurt-kahvemermer/rough.jpg":"4b1c51102fc1741d0879","textures/yurt-koyufayans/diff.jpg":"bf6a4f446faef4ddc663","textures/yurt-koyufayans/nor.jpg":"eecb7009c6bda7dd47c5","textures/yurt-koyufayans/rough.jpg":"f76c1a82225dc90f6c10","textures/yurt-koyuzemin/diff.jpg":"5bbc03a0ba0d015dd4c7","textures/yurt-koyuzemin/nor.jpg":"6b7d80f5f45b65a978e9","textures/yurt-koyuzemin/rough.jpg":"fcce5fa52e5ca6cab750","textures/yurt-nevresim/diff.jpg":"db17eaf0d7cef533f818","textures/yurt-nevresim/nor.jpg":"d6ea0b39120b141d5f1c","textures/yurt-nevresim/rough.jpg":"5470f46b66ce1180f32c","textures/yurt-oluklu/diff.jpg":"9514e1346cd3e599cf62","textures/yurt-oluklu/nor.jpg":"d295804b478ca6161f4e","textures/yurt-oluklu/rough.jpg":"d01106c7fe3c245adc53","textures/yurt-pano/p1.jpg":"d25181295a30ed798718","textures/yurt-pano/p2.jpg":"7e2a564766802ffd4efe","textures/yurt-pano/p3.jpg":"cd7f8ce3140241025151","textures/yurt-pano/p5.jpg":"4a0e444eb2b3ff5fe5e4","textures/yurt-pano/p6.jpg":"edc90419d9067758ed85","textures/yurt-seramik/diff.jpg":"27b89351e14893921722","textures/yurt-seramik/nor.jpg":"f7c5c3d57195bf332569","textures/yurt-seramik/rough.jpg":"5ee9edbd04eb4c4b8f7e","textures/yurt-siyahmermer/diff.jpg":"c7f9524b867653fa366b","textures/yurt-siyahmermer/nor.jpg":"85fa97c5c22e9d2e2540","textures/yurt-siyahmermer/rough.jpg":"97c903365394ba99f9d7","textures/yurt-yemekkaro/diff.jpg":"989acbf8e8bbbb6436c7","textures/yurt-yemekkaro/nor.jpg":"82a442ce8aa30edba4cd","textures/yurt-yemekkaro/rough.jpg":"42d988b21fa171ef6aa8"};
+const imzalar = {"isik/2bca09dfa97b6ae5/gun.jpg":"956ee22be3f57ed099b6","isik/2bca09dfa97b6ae5/kose.bin":"a6dea1879a4112ddf0b3","isik/2bca09dfa97b6ae5/lamba.jpg":"c3127ba4000c2c12e51b","isik/2bca09dfa97b6ae5/veri.json":"eea501f4184ff9611cca","isik/2bca09dfa97b6ae5/yansi.jpg":"39bfaaa4d4e3e0c16577","isik/4ec8d5e3494d4fdd/gun.jpg":"1b97c38cf2e02572329e","isik/4ec8d5e3494d4fdd/kose.bin":"1207c344a1e0ee60bd39","isik/4ec8d5e3494d4fdd/lamba.jpg":"c0d0d4cb9a712125e271","isik/4ec8d5e3494d4fdd/veri.json":"7e5a620cf528f346df2b","isik/4ec8d5e3494d4fdd/yansi.jpg":"f71bd3be03e322ab38a9","isik/4ff525bfbd520847/gun.jpg":"0142fa4bab98a9e52ad2","isik/4ff525bfbd520847/kose.bin":"8109ca92ebfba3803ed6","isik/4ff525bfbd520847/lamba.jpg":"621ea8ec92d0aedc71e4","isik/4ff525bfbd520847/veri.json":"2f4cb7fead160d93f431","isik/4ff525bfbd520847/yansi.jpg":"34ff5ceb9aef8c636aae","isik/86d7abac10a7ace8/gun.jpg":"218f2a497e1e136ad29a","isik/86d7abac10a7ace8/kose.bin":"5114e787d2ecea32db98","isik/86d7abac10a7ace8/lamba.jpg":"d2886c2823f8aa3b2118","isik/86d7abac10a7ace8/veri.json":"c5b5be5f53f096b53642","isik/86d7abac10a7ace8/yansi.jpg":"067d7d2a581c2cb6732f","isik/f36c318ea412ca26/gun.jpg":"08b035bc7af14f6c7400","isik/f36c318ea412ca26/kose.bin":"a72d2950dce20fe8e9b0","isik/f36c318ea412ca26/lamba.jpg":"687a76c4a5191453be91","isik/f36c318ea412ca26/veri.json":"ad1a2372de130f07f9b8","isik/f36c318ea412ca26/yansi.jpg":"d7300bfbb68be6cdd2cf","isik/liste.json":"676796d663a5d669afc3","mobil/isik/2bca09dfa97b6ae5/gun.jpg":"f3a5cf2524bcba7b60d1","mobil/isik/2bca09dfa97b6ae5/lamba.jpg":"bfcec2b9f9fa8bb67a6f","mobil/isik/2bca09dfa97b6ae5/yansi.jpg":"c64228ff3ef8d748992b","mobil/isik/4ec8d5e3494d4fdd/gun.jpg":"0865ac3ab9ec1643e652","mobil/isik/4ec8d5e3494d4fdd/lamba.jpg":"106fd2a897c4b0a61cf5","mobil/isik/4ec8d5e3494d4fdd/yansi.jpg":"b9b9aa03897deed8bc0f","mobil/isik/4ff525bfbd520847/gun.jpg":"a7aded2b0fd19900973d","mobil/isik/4ff525bfbd520847/lamba.jpg":"e3b19df329d7cf2edba6","mobil/isik/4ff525bfbd520847/yansi.jpg":"9e884696ef4e84acb759","mobil/isik/86d7abac10a7ace8/gun.jpg":"4071d7dba5c5352bdc36","mobil/isik/86d7abac10a7ace8/lamba.jpg":"359043059c3d2afae6db","mobil/isik/86d7abac10a7ace8/yansi.jpg":"29485e3c326f0edf5709","mobil/isik/f36c318ea412ca26/gun.jpg":"5ddddcda4e4a033d2d34","mobil/isik/f36c318ea412ca26/lamba.jpg":"4a7b8f116c54f5f839ab","mobil/isik/f36c318ea412ca26/yansi.jpg":"7c6aaaae52e6310f753d","mobil/textures/cevre/malzeme.jpg":"ca7909a94a6e4a750a16","mobil/textures/cevre/zemin.jpg":"45c27b03a830677b737b","models/araclar/clio.glb":"8c4ed2a7cc5d76077451","models/araclar/corolla.glb":"2756549e7d829ac68fd2","models/araclar/doblo.glb":"2e3388dd5384e0888070","models/araclar/duster.glb":"015fa5b09a65704d4168","models/araclar/golf7.glb":"dbad7a8a3ae43b915752","models/araclar/jazz.glb":"03d9a241cbb6288c2b01","models/araclar/megane1.glb":"0c3fc44e96d79aed0abd","models/araclar/octavia.glb":"bf6c6c86a1bd2a4eac52","models/araclar/p3008.glb":"6cbfd878c67f46cbfbd5","models/araclar/passat.glb":"f7af2882639945041ba5","models/araclar/polo.glb":"c91c04312f8b73223c3e","models/araclar/sprinter.glb":"9444c72491191c4964e1","models/araclar/superb.glb":"1ad6a90b703aed9b9709","models/sakura.bin":"c09799d2a87e81bfe8c3","ses/sakura-yolu.mp3":"d8af07e2ef5f4b61426c","textures/acilis/masa-gece.webp":"0a3473f53bbd32c00f1c","textures/acilis/masa-safak.webp":"8628954c3da10847f38b","textures/acilis/tel-gece.webp":"63c076898d3a3ff18a35","textures/acilis/tel-safak.webp":"04d48cff4930971e118c","textures/asphalt_02/diff.jpg":"1aa5ce99f58a625c71d4","textures/asphalt_02/nor.jpg":"42a1c381b53204e83a98","textures/asphalt_02/rough.jpg":"0a10ebe66c1e8df091c9","textures/beige_wall_001/diff.jpg":"222d4d2e7d5c425c97e5","textures/beige_wall_001/nor.jpg":"7f5cbecd6766f44034f3","textures/beige_wall_001/rough.jpg":"a76e2307d8ec47d1be1d","textures/cevre/dal.webp":"85dc6b44c2ea508725e6","textures/cevre/malzeme-n.jpg":"ee896ea4cb58cfabf410","textures/cevre/malzeme.jpg":"b037385bf350a505c878","textures/cevre/on-kabartma.jpg":"b86b2ea1470c435d4fb2","textures/cevre/on-ufuk.jpg":"084edb69d8d047ff9437","textures/cevre/ufuk.jpg":"5868f06affdbc97f9c6f","textures/cevre/yaprak.webp":"338e059e0ba6bf4bfe08","textures/cevre/zemin-tur.png":"79297539e3240b91e46d","textures/cevre/zemin.jpg":"05af0488e8358edd07dd","textures/cevre/zemin.json":"5a842b4b3834ca8a0e6f","textures/clay_plaster/diff.jpg":"82e43c68bddebb55a185","textures/clay_plaster/nor.jpg":"359f814292005ab16be8","textures/clay_plaster/rough.jpg":"e91a6238456b54a82dbf","textures/clay_roof_tiles_02/diff.jpg":"227a062b38b170e02c27","textures/clay_roof_tiles_02/nor.jpg":"1548d3ebce335a4590d9","textures/clay_roof_tiles_02/rough.jpg":"6d7596c4f3644ac50237","textures/concrete_floor_worn_001/diff.jpg":"e29b45cdcd6d02fae3c0","textures/concrete_floor_worn_001/nor.jpg":"3b782137e34d63fd59b2","textures/concrete_floor_worn_001/rough.jpg":"b904992f0d75da2c41ed","textures/crepe_georgette/diff.jpg":"5aacc2bbc60b7d0fec63","textures/crepe_georgette/nor.jpg":"dfa6c138f5d9a68c0577","textures/crepe_georgette/rough.jpg":"0e47dd3d5ff713bd5c79","textures/gok/kloofendal_overcast_puresky.jpg":"ad458317585921c4b4a0","textures/grey_oak_veneer_01/diff.jpg":"e2c51941364cdbdcf86a","textures/grey_oak_veneer_01/nor.jpg":"dda6171acf2aedf66d28","textures/grey_oak_veneer_01/rough.jpg":"9d3af870e4b49f093c32","textures/laminate_floor_02/diff.jpg":"c112a8fb107d8600a297","textures/laminate_floor_02/nor.jpg":"ec501e1c76269cabc164","textures/laminate_floor_02/rough.jpg":"4328a84c7986d2bf6bed","textures/leather_white/diff.jpg":"108bb4bdc0471e09d156","textures/leather_white/nor.jpg":"51bdac4b76da70dc54c2","textures/leather_white/rough.jpg":"08257c23199ec87626b6","textures/mocha_oak_veneer/diff.jpg":"8f3a54d470b917b5297c","textures/mocha_oak_veneer/nor.jpg":"30808ae99f182e4b49b3","textures/mocha_oak_veneer/rough.jpg":"8406d9c16c5630eaf83e","textures/oak_veneer_01/diff.jpg":"c14681f72f59f17bff56","textures/oak_veneer_01/nor.jpg":"1297acf7b4476d5ccd83","textures/oak_veneer_01/rough.jpg":"2d2477a3041cff9e9348","textures/velour_velvet/diff.jpg":"5f397db48c0a37bddd39","textures/velour_velvet/nor.jpg":"046c92c48c1cb36656d3","textures/velour_velvet/rough.jpg":"e5eb20533bc22a4b9c47","textures/white_oak_veneer/diff.jpg":"8fdec14fd3c06de90769","textures/white_oak_veneer/nor.jpg":"9e8dd65e443d92107caa","textures/white_oak_veneer/rough.jpg":"a8670e80f203bd031ac3","textures/white_plaster_02/diff.jpg":"a1ebbe091bd1ae93d2ab","textures/white_plaster_02/nor.jpg":"eb572ca3630d5bfde72e","textures/white_plaster_02/rough.jpg":"4ff1fe957cd161b07f72","textures/yurt-antrasit/diff.jpg":"b1f9d831244bea69378d","textures/yurt-antrasit/nor.jpg":"76f9ad3ceaf66a687fba","textures/yurt-antrasit/rough.jpg":"3a4fc316da5907f27465","textures/yurt-arazi/diff.jpg":"bc823d4de166ecd29a3d","textures/yurt-arazi/nor.jpg":"1c4389c604423d5de749","textures/yurt-arazi/rough.jpg":"cdd434418b99b223c452","textures/yurt-boya/diff.jpg":"bdb6940c4af9651ac47c","textures/yurt-boya/nor.jpg":"0e4458a1aed65f94dab2","textures/yurt-boya/rough.jpg":"85cf6dc2252958aad8d4","textures/yurt-ekose/diff.jpg":"eea6dfd40beddd50c969","textures/yurt-ekose/nor.jpg":"a2f0e11d2dfd55e6e02e","textures/yurt-ekose/rough.jpg":"1e697cc2fbd370d2ba3b","textures/yurt-fayans/diff.jpg":"d758f1dd4743a55afe5e","textures/yurt-fayans/nor.jpg":"dd3e9448be17d9bed24c","textures/yurt-fayans/rough.jpg":"f497da07aa64f964ccd6","textures/yurt-halibej/diff.jpg":"4d266dcc9d85fd9a4d60","textures/yurt-halibej/nor.jpg":"4aa6f9d8039dc3a89fef","textures/yurt-halibej/rough.jpg":"89a9bcba5c9464d52d57","textures/yurt-halikaro/diff.jpg":"0b21994c4be9e7f85da5","textures/yurt-halikaro/nor.jpg":"bf0c8d31a33875e633cd","textures/yurt-halikaro/rough.jpg":"1e697cc2fbd370d2ba3b","textures/yurt-kahvemermer/diff.jpg":"79f2bd5716cb22e48ca9","textures/yurt-kahvemermer/nor.jpg":"c96e8f9af8f14571396a","textures/yurt-kahvemermer/rough.jpg":"4b1c51102fc1741d0879","textures/yurt-koyufayans/diff.jpg":"bf6a4f446faef4ddc663","textures/yurt-koyufayans/nor.jpg":"eecb7009c6bda7dd47c5","textures/yurt-koyufayans/rough.jpg":"f76c1a82225dc90f6c10","textures/yurt-koyuzemin/diff.jpg":"5bbc03a0ba0d015dd4c7","textures/yurt-koyuzemin/nor.jpg":"6b7d80f5f45b65a978e9","textures/yurt-koyuzemin/rough.jpg":"fcce5fa52e5ca6cab750","textures/yurt-nevresim/diff.jpg":"db17eaf0d7cef533f818","textures/yurt-nevresim/nor.jpg":"d6ea0b39120b141d5f1c","textures/yurt-nevresim/rough.jpg":"5470f46b66ce1180f32c","textures/yurt-oluklu/diff.jpg":"9514e1346cd3e599cf62","textures/yurt-oluklu/nor.jpg":"d295804b478ca6161f4e","textures/yurt-oluklu/rough.jpg":"d01106c7fe3c245adc53","textures/yurt-pano/p1.jpg":"d25181295a30ed798718","textures/yurt-pano/p2.jpg":"7e2a564766802ffd4efe","textures/yurt-pano/p3.jpg":"cd7f8ce3140241025151","textures/yurt-pano/p5.jpg":"4a0e444eb2b3ff5fe5e4","textures/yurt-pano/p6.jpg":"edc90419d9067758ed85","textures/yurt-seramik/diff.jpg":"27b89351e14893921722","textures/yurt-seramik/nor.jpg":"f7c5c3d57195bf332569","textures/yurt-seramik/rough.jpg":"5ee9edbd04eb4c4b8f7e","textures/yurt-siyahmermer/diff.jpg":"c7f9524b867653fa366b","textures/yurt-siyahmermer/nor.jpg":"85fa97c5c22e9d2e2540","textures/yurt-siyahmermer/rough.jpg":"97c903365394ba99f9d7","textures/yurt-yemekkaro/diff.jpg":"989acbf8e8bbbb6436c7","textures/yurt-yemekkaro/nor.jpg":"82a442ce8aa30edba4cd","textures/yurt-yemekkaro/rough.jpg":"42d988b21fa171ef6aa8"};
 const depo = (async()=>{
   try {
     return await caches.open('yurt-gezi-' + new URL('.', location.href).pathname);
@@ -280,7 +526,8 @@ function dosyaAdresi(yol, imza){
 }
 
 async function geziGetir(yol){
-  const ad = yol.split('?')[0];
+  let ad = yol.split('?')[0];
+  if (telefon && imzalar['mobil/'+ad]) ad='mobil/'+ad;
   const imza = imzalar[ad];
   if (!imza) return fetch(yol);
   const adres = dosyaAdresi(ad, imza);
@@ -445,6 +692,9 @@ const AXN = [['1',-3727],['2',-3037],['3',-2427],['4',-1747],['5',-1722],['6',-1
 /* ---------------- sahne ---------------- */
 const canvas = document.getElementById('c');
 /* Kaynaklar açılışta seçilir. Canlı çizim kademeleri gölge ve dokuları yeniden yüklemez. */
+const telefon=matchMedia('(pointer:coarse)').matches ||
+  (navigator.maxTouchPoints>0 && Math.min(screen.width,screen.height)<1000) ||
+  /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 const KALITE = { yuksek:{ ad:'Yüksek', px:4e6, doku:2048, net:32, ayna:true, golge:4096 }, dengeli:{ ad:'Dengeli', px:2.1e6, doku:1024, net:16, ayna:false, golge:2048 }, hizli:{ ad:'Hızlı', px:1.2e6, doku:512, net:8, ayna:false, golge:1024 } };
 const KADEMELER=[
   { ad:'hizli', oran:.55, dpr:1, mb:0, dof:0, sakura:.65, yaprak:220 },
@@ -459,8 +709,12 @@ const KADEMELER=[
 const ELLE_KADEME={ hizli:2, dengeli:4, yuksek:6 };
 const darEkran=matchMedia('(pointer:coarse)').matches && Math.min(innerWidth,innerHeight)<900;
 const azBellek=(navigator.deviceMemory??Infinity)<=4;
-const hafifKaynak=darEkran || azBellek;
-const acilisSecimi=(()=>{ try { const ad=bellek.getItem('katlar-kalite'); return Object.hasOwn(KALITE,ad)?ad:'otomatik'; } catch { return 'otomatik'; } })();
+const hafifKaynak=telefon || darEkran || azBellek;
+if (telefon){
+  Object.assign(KALITE.hizli,{ px:500000, net:0, golge:512 });
+  Object.assign(KADEMELER[0],{ oran:.9, dpr:1, px:500000, sakura:1, yaprak:100 });
+}
+const acilisSecimi=telefon?'otomatik':(()=>{ try { const ad=bellek.getItem('katlar-kalite'); return Object.hasOwn(KALITE,ad)?ad:'otomatik'; } catch { return 'otomatik'; } })();
 let kaliteSecimi=acilisSecimi, kaynakKalite=acilisSecimi==='otomatik'?(hafifKaynak?'hizli':'dengeli'):acilisSecimi;
 function ilkTurMu(){
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
@@ -470,7 +724,10 @@ function ilkTurMu(){
 window.__ilkGiris=ilkTurMu();
 const _onSakuraBin=location.protocol!=='file:'?geziGetir('models/sakura.bin').then(r=>{ if (!r.ok) throw new Error('sakura.bin'); return r.arrayBuffer(); }):null;
 const _onZeminJson=location.protocol!=='file:'?geziGetir('textures/cevre/zemin.json').then(r=>{ if (!r.ok) throw new Error('zemin.json'); return r.json(); }):null;
-const renderer = new THREE.WebGPURenderer({ canvas, antialias:kaynakKalite!=='hizli', powerPreference:'high-performance', forceWebGL:/[?&]webgl=1/.test(location.search) || /Firefox/.test(navigator.userAgent) });
+// Aynı sekmede bir GPU kaybı yaşandıysa ikinci kez aynı sürücüyü deneme.
+let mobilYedek=false, grafikDurdu=false;
+try { mobilYedek=telefon && sessionStorage.getItem('gezi-gl-yedek')==='1'; } catch {}
+const renderer = new THREE.WebGPURenderer({ canvas, antialias:kaynakKalite!=='hizli', powerPreference:telefon?'default':'high-performance', forceWebGL:mobilYedek || /[?&]webgl=1/.test(location.search) || /Firefox/.test(navigator.userAgent) });
 try { acilis.ilerle(2,'Görüntü hazırlanıyor…'); await renderer.init(); }
 catch (e){
   const yuk=document.getElementById('load');
@@ -485,8 +742,8 @@ const glCizici=renderer.backend.gl;
 const hedefSiniri=renderer.backend.device?.limits.maxTextureDimension2D ?? glCizici?.getParameter(glCizici.MAX_TEXTURE_SIZE) ?? 4096;
 const yazilimGPU=!!(gpuBilgi && (gpuBilgi.isFallbackAdapter || /SwiftShader|llvmpipe|Basic Render/i.test([gpuBilgi.vendor,gpuBilgi.architecture,gpuBilgi.device,gpuBilgi.description].join(' '))));
 const kaliteOnbellek=['katlar-otomatik-v1',renderer.backend.device?'gpu':'gl',darEkran?'mobil':'genis',Math.ceil(innerWidth*innerHeight*Math.min(devicePixelRatio||1,2)**2/1e6)].join('-');
-let basKademe=yazilimGPU?0:hafifKaynak?1:4;
-if (acilisSecimi==='otomatik' && !yazilimGPU){
+let basKademe=telefon || yazilimGPU ? 0 : hafifKaynak?1:4;
+if (!telefon && acilisSecimi==='otomatik' && !yazilimGPU){
   try {
     const kayit=bellek.getItem(kaliteOnbellek), onceki=Number(kayit);
     if (kayit!==null && Number.isInteger(onceki) && KADEMELER[onceki]){
@@ -497,10 +754,10 @@ if (acilisSecimi==='otomatik' && !yazilimGPU){
   if (hafifKaynak) basKademe=Math.min(basKademe,2);
 }
 if (acilisSecimi==='otomatik' && yazilimGPU) kaynakKalite='hizli';
-let kademeNo=ELLE_KADEME[acilisSecimi]??basKademe, kaliteAd=KADEMELER[kademeNo].ad, kademe=KADEMELER[kademeNo].oran;
+let kademeNo=telefon?0:(ELLE_KADEME[acilisSecimi]??basKademe), kaliteAd=KADEMELER[kademeNo].ad, kademe=KADEMELER[kademeNo].oran;
 const Q = () => KALITE[kaliteAd];
 /* Derlenmiş gölgelendirici saklanır. three.js, son kullanan nesne gidince siler; güneş açılıp kapandıkça (bahçe ↔ içerisi) ve kat değiştikçe aynı malzemeler baştan derleniyor, geçişte 60–100 ms takılıyordu. Tavanı aşınca eski davranış sürer. */
-{ const n=renderer._nodes?.nodeBuilderCache, p=renderer._pipelines, EN=1500; if (n && p?.caches && p._releasePipeline && p._releaseProgram){ n.delete=k=>n.size>EN && Map.prototype.delete.call(n,k);
+{ const n=renderer._nodes?.nodeBuilderCache, p=renderer._pipelines, EN=telefon?160:1500; if (n && p?.caches && p._releasePipeline && p._releaseProgram){ n.delete=k=>n.size>EN && Map.prototype.delete.call(n,k);
   const a=p._releasePipeline, b=p._releaseProgram; p._releasePipeline=function(e){ if (this.caches.size>EN) a.call(this,e); }; p._releaseProgram=function(e){ if (this.programs.fragment.size+this.programs.vertex.size>EN) b.call(this,e); }; } }
 renderer.setPixelRatio(1);      // gerçek değer: cozunurluk()
 renderer.outputColorSpace = THREE.LinearSRGBColorSpace; renderer.toneMapping = THREE.NoToneMapping;      // sRGB ve ton eğrisi malzeme çıkışında (WebGPU çekirdeği)
@@ -537,7 +794,7 @@ const gokIsik = new THREE.HemisphereLight('#eef3fb', '#a39a8c', 0.9), dolgu = ne
 const sun = new THREE.DirectionalLight('#fff1d8', 2.4);
 sun.position.set(3000, 7000, -2500); sun.target.position.set(1200, 1200, -300);
 // Hızlı WebGL2 açılışında dış mekân DIS gölgelerini, iç mekân hazır ışığı kullanır.
-sun.castShadow = !(acilisSecimi==='otomatik' && kaynakKalite==='hizli' && !renderer.backend.device);
+sun.castShadow = !telefon && !(acilisSecimi==='otomatik' && kaynakKalite==='hizli' && !renderer.backend.device);
 sun.shadow.mapSize.set(KALITE[kaynakKalite].golge, KALITE[kaynakKalite].golge);
 Object.assign(sun.shadow.camera, { left:-4800, right:4800, top:4800, bottom:-4800, near:100, far:20000 });
 sun.shadow.bias = -0.0004; sun.shadow.normalBias = 2;
@@ -563,7 +820,19 @@ THREE.DefaultLoadingManager.onLoad = () => canlan();
 /* ---------------- malzemeler (alt katlar) ---------------- */
 const TL = new THREE.TextureLoader();
 // görüntüler ana iş parçacığı dışında açılır ve kaliteye göre küçültülür; t hemen döner, dolunca kendini gösterir
-function dokuDoldur(t, url, enb=KALITE[kaynakKalite].doku, kritik=true){ t.userData.url=url; const is=geziGetir(url).then(r=>{ if (!r.ok) throw new Error(url); return r.blob(); }).then(async b=>{ const o={ imageOrientation:'flipY', premultiplyAlpha:'none', colorSpaceConversion:'none' }; let im=await createImageBitmap(b,o);
+let etkinCozum=0;
+const resimSirasi=[];
+async function mobilResim(is){
+  if (!telefon) return is();
+  if (etkinCozum>=2) await new Promise(r=>resimSirasi.push(r));
+  else etkinCozum++;
+  try { return await is(); }
+  finally {
+    if (resimSirasi.length) resimSirasi.shift()();
+    else etkinCozum--;
+  }
+}
+function dokuDoldur(t, url, enb=KALITE[kaynakKalite].doku, kritik=true){ t.userData.url=url; const is=geziGetir(url).then(r=>{ if (!r.ok) throw new Error(url); return r.blob(); }).then(async b=>{ const o={ imageOrientation:'flipY', premultiplyAlpha:'none', colorSpaceConversion:'none' }; let im=await mobilResim(()=>createImageBitmap(b,o));
     if (Math.max(im.width,im.height)>enb){ const k=enb/Math.max(im.width,im.height), e=im; im=await createImageBitmap(e,{ resizeWidth:Math.round(e.width*k), resizeHeight:Math.round(e.height*k), resizeQuality:'medium' }); e.close(); }
     t.image=im; t.flipY=false; t.needsUpdate=true; canlan(); return t; }); if (kritik) acilisDokular.add(is); return is.finally(()=>acilisDokular.delete(is)); }
 // boş zaman kuyruğu: yürürken iş yapılmaz, her seferinde tek küçük iş
@@ -577,6 +846,7 @@ async function jeneratorYurut(gen,butceMs=5.2,acil=()=>false){
   if (!gen) return;
   const bekle=()=>new Promise(r=>requestAnimationFrame(r));
   let t0=performance.now();
+  if (telefon) butceMs=Math.min(butceMs,2);
   while (true){
     if (gen.next().done) return;
     if (!acil() && performance.now()-t0>=butceMs){ await bekle(); t0=performance.now(); }
@@ -4166,21 +4436,21 @@ DIS.derin=(n,eski)=>{ const t=new THREE.DepthTexture(n,n,THREE.UnsignedShortType
 /* tam ekran geçişi: malzeme adı 'Shadow…' olduğundan çıkışa sRGB ve ton uygulanmaz */
 DIS.gecis=(ad,fragmentNode,o={})=>{ const m=new THREE.NodeMaterial(); m.name='Shadow_'+ad; m.setValues({ fog:false, toneMapped:false, lights:false, depthTest:false, depthWrite:false, ...o }); m.vertexNode=vec4(TSL.positionGeometry.xy,0,1); m.fragmentNode=fragmentNode; const S=new THREE.Scene(), q=new THREE.Mesh(new THREE.PlaneGeometry(2,2),m); q.frustumCulled=false; S.add(q); return { m, S }; };
 DIS.hesap=function*(){
-  const r=renderer, kam=new THREE.OrthographicCamera(), n=kaynakKalite==='yuksek'?4096:kaynakKalite==='dengeli'?3072:1536, u=DIS.u, ok=new THREE.OrthographicCamera(-1,1,1,-1,0,1); DIS.kur();
+  const r=renderer, kam=new THREE.OrthographicCamera(), n=telefon?768:kaynakKalite==='yuksek'?4096:kaynakKalite==='dengeli'?3072:1536, u=DIS.u, ok=new THREE.OrthographicCamera(-1,1,1,-1,0,1); DIS.kur();
   const ciz=(rt,f)=>{ const e=r.getRenderTarget(), c=r.autoClear; r.setRenderTarget(rt); r.autoClear=true; f(); r.setRenderTarget(e); r.autoClear=c; };
   // güneş: A arsa (≈ 2,5–5 cm), B bütün çevre
   u.uGolgeKam.value=1; u.uGK.value=0; u.tGA.value=u.tGB.value=DIS.bosDerin; DIS.gA?.dispose(); DIS.gB?.dispose(); DIS.gA=DIS.derin(n); DIS.gB=DIS.derin(n);
   u.uGA.value.copy(DIS.bak(kam,GUNES,new THREE.Vector3(2350,300,-300),5600,2900,16000)); ciz(DIS.gA,()=>r.render(DIS.G,kam)); u.uGB.value.copy(DIS.bak(kam,GUNES,new THREE.Vector3(900,300,1475),13500,7200,26000)); ciz(DIS.gB,()=>r.render(DIS.G,kam)); u.uGolgeKam.value=0;
   u.tGA.value=DIS.gA.depthTexture; u.tGB.value=DIS.gB.depthTexture; u.uGK.value=1; canlan(); yield;
   // kuşbakışı yükseklik (≈ 4,5 cm): ince teller ve direkler 3×3 en küçük değerle silinir
-  { const w0=kaynakKalite==='yuksek'?2496:kaynakKalite==='dengeli'?1664:1120, h0=Math.round(w0*92/112), t=new THREE.DepthTexture(w0,h0,THREE.UnsignedIntType), a=new THREE.RenderTarget(w0,h0,{ depthTexture:t, depthBuffer:true, generateMipmaps:false, format:THREE.RedFormat }), b=new THREE.RenderTarget(w0,h0,{ type:THREE.HalfFloatType, format:THREE.RedFormat, minFilter:THREE.LinearFilter, magFilter:THREE.LinearFilter, depthBuffer:false, generateMipmaps:false }), gz=DIS.G.children.filter(c=>c.material===DIS.golgeM.agac || c.material===DIS.golgeM.sakura || c.material===DIS.golgeM.sakuraC); t.minFilter=t.magFilter=THREE.NearestFilter;
+  { const w0=telefon?672:kaynakKalite==='yuksek'?2496:kaynakKalite==='dengeli'?1664:1120, h0=Math.round(w0*92/112), t=new THREE.DepthTexture(w0,h0,THREE.UnsignedIntType), a=new THREE.RenderTarget(w0,h0,{ depthTexture:t, depthBuffer:true, generateMipmaps:false, format:THREE.RedFormat }), b=new THREE.RenderTarget(w0,h0,{ type:THREE.HalfFloatType, format:THREE.RedFormat, minFilter:THREE.LinearFilter, magFilter:THREE.LinearFilter, depthBuffer:false, generateMipmaps:false }), gz=DIS.G.children.filter(c=>c.material===DIS.golgeM.agac || c.material===DIS.golgeM.sakura || c.material===DIS.golgeM.sakuraC); t.minFilter=t.magFilter=THREE.NearestFilter;
     for (const c of gz) c.visible=false; u.uTM.value.copy(DIS.bak(kam,new THREE.Vector3(0,1,0),new THREE.Vector3(1400,0,300),5600,4600,4000)); ciz(a,()=>r.render(DIS.G,kam)); for (const c of gz) c.visible=true;
     const D=texture(t), F=Fn(()=>{ const p=TSL.ivec2(TSL.screenCoordinate.xy).toVar(), s=TSL.ivec2(TSL.textureSize(D,0)).sub(1).toVar(), h=float(1e5).toVar(); for (let i=-1;i<2;i++) for (let j=-1;j<2;j++) h.assign(min(h,float(3999).sub(D.load(clamp(p.add(TSL.ivec2(i,j)),TSL.ivec2(0),s)).r.mul(7999)))); return vec4(max(h,-900),0,0,1); })(), G=DIS.gecis('yukseklik',F);
     ciz(b,()=>r.render(G.S,ok));
     u.tTm.value=b.texture; u.uTm.value=1; a.dispose(); t.dispose(); G.m.dispose(); DIS.tm?.dispose(); DIS.tm=b; } canlan(); yield;
   // gök: yarımküreden N yön; her yönde derinlik, hacim (≈ 70 cm) ve bahçe zemini (≈ 8 cm) toplanır
   const hafif=kaynakKalite==='hizli';
-  const N=hafif?16:kaynakKalite==='dengeli'?44:64, hx=hafif?64:96, hz=hafif?90:134, hy=hafif?24:46, rd=DIS.derin(hafif?512:1024), o3={ type:THREE.HalfFloatType, format:THREE.RGBAFormat, minFilter:THREE.LinearFilter, magFilter:THREE.LinearFilter, depthBuffer:false, generateMipmaps:false }, h=new THREE.RenderTarget3D(hx,hz,hy,o3); h.texture.type=THREE.HalfFloatType; h.texture.format=THREE.RGBAFormat; h.texture.minFilter=h.texture.magFilter=THREE.LinearFilter; h.texture.generateMipmaps=false; const zg=new THREE.RenderTarget(kaynakKalite==='hizli'?640:1066,kaynakKalite==='hizli'?434:724,{ ...o3 });
+  const N=telefon?6:hafif?16:kaynakKalite==='dengeli'?44:64, hx=hafif?64:96, hz=hafif?90:134, hy=hafif?24:46, rd=DIS.derin(hafif?512:1024), o3={ type:THREE.HalfFloatType, format:THREE.RGBAFormat, minFilter:THREE.LinearFilter, magFilter:THREE.LinearFilter, depthBuffer:false, generateMipmaps:false }, h=new THREE.RenderTarget3D(hx,hz,hy,o3); h.texture.type=THREE.HalfFloatType; h.texture.format=THREE.RGBAFormat; h.texture.minFilter=h.texture.magFilter=THREE.LinearFilter; h.texture.generateMipmaps=false; const zg=new THREE.RenderTarget(kaynakKalite==='hizli'?640:1066,kaynakKalite==='hizli'?434:724,{ ...o3 });
   const M4=uniform(new THREE.Matrix4()), yw=uniform(new THREE.Vector3()), k=uniform(0), y=uniform(0), zem=uniform(0);
   const F=Fn(()=>{ const q=TSL.screenUV, z=zem.greaterThan(.5), p=select(z,vec3(q.y.mul(ARSA.x1-ARSA.x0).add(ARSA.x0),4+ZK,q.x.mul(ARSA.z1-ARSA.z0).add(ARSA.z0)),u.uGok0.add(u.uGok1.mul(vec3(q.x,y,q.y)))).toVar(), a=M4.mul(vec4(p,1)).xyz.toVar(), v=texture(rd.depthTexture).sample(a.xy).compare(a.z.sub(select(z,float(.0004),float(.0012)))).toVar();
     return select(z,vec4(v.mul(yw.y).mul(2).mul(k)),vec4(v.mul(k),yw.mul(v).mul(k))); })();
@@ -4192,7 +4462,7 @@ DIS.hesap=function*(){
   for (const c of agac) c.visible=true; rd.dispose(); G.m.dispose(); u.tGok.value=h.texture; u.tZG.value=zg.texture; u.uGok.value=1; DIS.hacim?.dispose(); DIS.zg?.dispose(); DIS.hacim=h; DIS.zg=zg; canlan(600); };
 /* İlk girişte yalnızca Sakura Yolu için tek karelik hızlı güneş gölgesi (~2 ms); tam gök hacmi yürürken arkada hesaplanır */
 DIS.hizliGolge=()=>{
-  const r=renderer, kam=new THREE.OrthographicCamera(), n=kaynakKalite==='yuksek'?2048:1536, u=DIS.u;
+  const r=renderer, kam=new THREE.OrthographicCamera(), n=telefon?768:kaynakKalite==='yuksek'?2048:1536, u=DIS.u;
   DIS.kur();
   const ciz=(rt,f)=>{ const e=r.getRenderTarget(), c=r.autoClear; r.setRenderTarget(rt); r.autoClear=true; f(); r.setRenderTarget(e); r.autoClear=c; };
   u.uGolgeKam.value=1; u.uGK.value=0; u.tGA.value=u.tGB.value=DIS.bosDerin; DIS.gA?.dispose(); DIS.gB?.dispose(); DIS.gA=DIS.derin(n); DIS.gB=DIS.derin(n);
@@ -4662,6 +4932,7 @@ async function aracDetayKur(a){
   }
 }
 function aracSec(kx,ky,kz){
+  if (telefon) return;
   const en=kaliteAd==='yuksek'?5:kaliteAd==='dengeli'?3:1;
   const mesafe=kaliteAd==='yuksek'?4200:kaliteAd==='dengeli'?3000:1450, aday=[];
   for (const a of ARAC_LOD){
@@ -5163,7 +5434,7 @@ function agacYap(seed,H,prof,yc=.4){ const r=rng(seed), L=[];
     kol(p,az,e0,e1,B,n=4,titre=.06){ const K=[p]; for (let i=0;i<n;i++){ const f=(i+.5)/n; p=_vt(p,_vy(az+(r()-.5)*titre*4,e0+(e1-e0)*f+(r()-.5)*titre*2),B/n); K.push(p); } return K; },
     yer(K,f){ const m=K.length-1, i=Math.min(m-1,Math.floor(f*m)), t=f*m-i, d=_vt(K[i+1],K[i],-1); return [_vt(K[i],d,t),_vb(d)]; },
     bitir(){ const Z=L.splice(0), uz=[]; for (const q of Z){ if (!q.bu){ uz.push(q.u); q.u=null; continue; } const [K,r0,r1,n,kb,s]=q.bu; q.bu=null; if (r0<H*.004) continue; const m=K.length; A.boru(m>3?[K[0],K[m>>1],K[m-1]]:K,r0,r1,3,kb,s); uz.push(L.pop()); }      // uzakta ince sürgün yok, dallar üç kenarlı
-      const G=A.paket(Z); G.uzak=A.paket(uz); return G; },
+      const G=telefon?A.paket(uz):A.paket(Z); G.uzak=telefon?{...G}:A.paket(uz); return G; },
     paket(L){ L.sort((a,b)=>a.sira-b.sira); let nv=0, ni=0; for (const q of L){ nv+=q.P.length; ni+=q.I.length; } const P=new Float32Array(nv*3), Q=new Float32Array(nv*3), N=new Int8Array(nv*4), U=new Float32Array(nv*2), Bi=new Uint8Array(nv*4), I=nv>65535?new Uint32Array(ni):new Uint16Array(ni), S=[]; let v=0,k=0;
       for (const q of L){ for (const t of q.I) I[k++]=t+v; q.P.forEach((p,i)=>{ P.set(p,v*3); Q.set(q.Q[i],v*3); N.set(q.N[i].map(t=>Math.round(t*127)),v*4); U.set(q.U[i],v*2); Bi.set([Math.round(q.sira*255),Math.round(Math.min(1.6,q.ton)*150),Math.round(q.O[i]*255),q.tur],v*4); v++; }); S.push([q.sira,k]); }
       return { H, at:{ position:new THREE.BufferAttribute(P,3), kok:new THREE.BufferAttribute(Q,3), normal:new THREE.BufferAttribute(N,4,true), uv:new THREE.BufferAttribute(U,2), bilgi:new THREE.BufferAttribute(Bi,4,false) }, ix:new THREE.BufferAttribute(I,1), say:t=>{ let n=0; for (const [s,k] of S) if (s<=t+.004) n=k; else break; return n; }, R:Math.max(...L.map(q=>Math.max(...q.P.map(p=>Math.hypot(p[0],p[2]))))) }; } };
@@ -5376,12 +5647,14 @@ function sakura3DKur(){
   const vars=[];
   for (let v=0;v<nVar;v++){
     const H=f32(), R=f32(), wood=[okuOdun(),okuOdun(),okuOdun()], nf=u32(), recs=[];
+    if (telefon){ wood[0]=null; wood[1]=wood[2]; }
     for (let i=0;i<nf;i++){
       const px=i16()*.1, py=i16()*.1, pz=i16()*.1, vx=i16()*.1, vy=i16()*.1, vz=i16()*.1;
       const nx=i8()/127, ny=i8()/127, nz=i8()/127, sz=u8()/16, bm=u8()/255, sT=u8()/255, sB=u8()/255, chr=u8()/255, fPh=u8()/255, sRn=u8()/255, kind=u8(); u8();
-      recs.push({ px,py,pz, vx,vy,vz, nx,ny,nz, sz, bm, sT, sB, chr, fPh, sRn, kind });
+      if (telefon && i%3!==0) continue;
+      recs.push({ px,py,pz, vx,vy,vz, nx,ny,nz, sz:telefon?sz*1.55:sz, bm, sT, sB, chr, fPh, sRn, kind });
     }
-    vars.push({ H, R, wood, blos:[yapCicek(recs,0),yapCicek(recs,1),yapCicek(recs,2)] });
+    vars.push({ H, R, wood, blos:[telefon?null:yapCicek(recs,0),yapCicek(recs,1),yapCicek(recs,2)] });
   }
   const ins3=(src,n,V)=>{
     const g=new THREE.InstancedBufferGeometry();
@@ -5397,6 +5670,7 @@ function sakura3DKur(){
     const V=vars[v], n=L.length, A=new Float32Array(n*4), B=new Float32Array(n*4);
     L.forEach(([x,y,z,s,a,h,tr],i)=>{ A.set([x,y,z,s],i*4); B.set([Math.cos(a),Math.sin(a),tr,h],i*4); });
     const lods=[0,1,2].map(l=>{
+      if (telefon && l===0) return null;
       const gw=ins3(V.wood[l],n), gb=ins3(V.blos[l],n); gw.instanceCount=gb.instanceCount=0;
       const mw=new THREE.Mesh(gw,M.dSakuraOdun), mb=new THREE.Mesh(gb,M.dSakuraCicek);
       mw.name='sakuraOdun'; mb.name='sakuraCicek';
@@ -5449,13 +5723,15 @@ function agacSec(k){ if (!AGAC.G.length || !SITE_G.visible) return; k.updateMatr
       AGAC.kr.center.set(A[j],dy,A[j+2]); AGAC.kr.radius=Math.hypot(h*.58,R*q);
       if (!AGAC.fr.intersectsSphere(AGAC.kr) || gizli(A[j],dy,A[j+2],AGAC.kr.radius)) continue;
       const D=Math.max(1,Math.hypot(A[j]-kx,dy-ky,A[j+2]-kz)-R*q);
-      const l=D<d0?0:D<d1?1:2, w=s[l]++*4;
+      const l=telefon?(D<760?1:2):D<d0?0:D<d1?1:2, w=s[l]++*4;
       for (const o of [lods[l].mw,lods[l].mb]){
         const g=o.geometry.attributes;
         for (let c=0;c<4;c++){ g.iA.array[w+c]=A[j+c]; g.iB.array[w+c]=B[j+c]; }
       }
     }
-    lods.forEach(({ mw, mb },l)=>{
+    lods.forEach((cift,l)=>{
+      if (!cift) return;
+      const {mw,mb}=cift;
       const cnt=s[l];
       for (const o of [mw,mb]){
         const g=o.geometry; g.instanceCount=cnt; o.visible=cnt>0;
@@ -5478,9 +5754,9 @@ function agacSec(k){ if (!AGAC.G.length || !SITE_G.visible) return; k.updateMatr
   if (location.protocol!=='file:'){ const yer='textures/cevre/', tx=(ad,enb,o={},kritik=true)=>{ const t=new THREE.Texture(); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=kaynakKalite==='yuksek'?8:4; Object.assign(t,o); return dokuDoldur(t,yer+ad,enb,kritik).then(()=>t); }, b=kaynakKalite==='yuksek'?8192:kaynakKalite==='dengeli'?4096:2048, u=DIS.u;
     const hata=e=>console.warn('Çevre yüklenemedi:',e?.message||e);
     const sakuraIs=Promise.allSettled([
-      tx(window.__ilkGiris?'on-ufuk.jpg':'ufuk.jpg',b,{ wrapS:THREE.RepeatWrapping }).then(t=>{ M.dUfuk.map=t; M.dUfuk.needsUpdate=true; u.tUfuk.value=t; UZAK_G.visible=false; SAHNE.add(kubbe); SITE_G.add(kir); SITE_G.userData.kubbe=kubbe; arkaSec(); }),
-      DIS.dizi('malzeme.jpg',true).then(t=>{ u.tRenk.value=t; }), DIS.dizi(window.__ilkGiris?'on-kabartma.jpg':'malzeme-n.jpg',false).then(t=>{ u.tKab.value=t; }),
-      tx('zemin.jpg',Math.min(4096,b)).then(t=>{ u.tFoto.value=t; }), tx('zemin-tur.png',1024,{ colorSpace:THREE.NoColorSpace }).then(t=>{ u.tTur.value=t; }),
+      tx((telefon || window.__ilkGiris)?'on-ufuk.jpg':'ufuk.jpg',b,{ wrapS:THREE.RepeatWrapping }).then(t=>{ M.dUfuk.map=t; M.dUfuk.needsUpdate=true; u.tUfuk.value=t; UZAK_G.visible=false; SAHNE.add(kubbe); SITE_G.add(kir); SITE_G.userData.kubbe=kubbe; arkaSec(); }),
+      DIS.dizi('malzeme.jpg',true).then(t=>{ u.tRenk.value=t; }), DIS.dizi((telefon || window.__ilkGiris)?'on-kabartma.jpg':'malzeme-n.jpg',false).then(t=>{ u.tKab.value=t; }),
+      tx('zemin.jpg',Math.min(telefon?1024:4096,b)).then(t=>{ u.tFoto.value=t; }), tx('zemin-tur.png',1024,{ colorSpace:THREE.NoColorSpace }).then(t=>{ u.tTur.value=t; }),
       tx('dal.webp',Math.min(2048,KALITE[kaynakKalite].doku*2)).then(t=>{ u.tDal.value=t; }),
       (_onSakuraBin??geziGetir('models/sakura.bin').then(r=>{ if (!r.ok) throw new Error('sakura.bin'); return r.arrayBuffer(); })).then(b=>{ SAKURA_3D.buf=b; sakura3DKur(); }),
       (_onZeminJson??geziGetir(yer+'zemin.json').then(r=>r.json())).then(z=>sokakKur(z))
@@ -6437,13 +6713,13 @@ await (dokuHazir??=dokuBaslat()); acilis.ilerle(8,'Işıklar hazırlanıyor…')
     catch (e){ console.warn('Ön çizim tamamlanamadı',e); }
     if (C.kurulum!==kur) return; }
   C.isik=D; isikDurum(); if (window.__ready) applyView();
-  gorunumHazirla(C);
-  yakinYansilariHazirla(C,D,kur);
+  if (!telefon){ gorunumHazirla(C); yakinYansilariHazirla(C,D,kur); }
 }
 // ısıtma: hazır ışık malzemeleri arka planda derlenir, dokular boş zamanda yüklenir; bitene kadar canlı ışık görünür (takılma olmasın)
 let isitan=null, disIsindi=false, disOk=false, isitParca=12;      // isitParca: bir karede ısıtılan ağ sayısı; süreye göre kendini ayarlar
 async function isit(C,D){ const kur=C.kurulum; while (C.fid!==STATE.floor && isitan && isitan!==C) await new Promise(r=>requestAnimationFrame(r)); if (D.isindi) return; if (!isitan) isitan=C; try { if (C.kurulum===kur) await isitKat(C,D,kur); } finally { if (isitan===C) isitan=null; } }      // komşu katlar sırayla hazırlanır; ikisi aynı kareye düşerse takılma duyuluyordu
 async function isitKat(C,D,kur){ { const k=kur, s0=performance.now(); while (C.fid!==STATE.floor && !C.baz && (kipirdiyor() || mode==='walk' && NET.acik && NET.k<NET.N && performance.now()-s0<6000) && C.kurulum===k) await new Promise(r=>requestAnimationFrame(r)); } const T=new Set([D.tGun,D.tLamba]); for (const m of D.yamalar.values()) for (const k of ['map','normalMap','roughnessMap']) if (m[k]?.image) T.add(m[k]); const bekle=()=>new Promise(r=>requestAnimationFrame(r)); if (C.kurulum!==kur) return;
+  if (telefon){ D.isindi=true; return; }
   const ilkOda=D.yansi?.oda[0]; netKur();
   // Katı tek piksellik parçalarla hazırla: ekran kartı her parçayı ilk çizimde hazırlar, bu oda kapısında ya da merdivende takılma olarak görünmesin
   const one=()=>C.fid===STATE.floor, pAcik=()=>$('load').style.display!=='none', skYumusak=()=>SAKURA_GIRIS.aktif && !SAKURA_GIRIS.atlaniyor; { let q=0; for (const t of T){ if (C.kurulum!==kur) return; renderer.initTexture(t); if (!pAcik() && (skYumusak() || !one() || ++q%8===0)) await bekle(); } } for (let i=0;!one() && kipirdiyor() && (i<240 || !C.baz) && C.kurulum===kur;i++) await bekle();      // komşu kat: yürürken hiç başlamaz, durunca hazırlanır
@@ -6521,6 +6797,7 @@ AYNA.tv=AYNA_U; AYNA_U.tPuruz.value=(()=>{ const n=64, r=rng(41), a=new Uint8Arr
 function tavanOda(){ const C=CTX[STATE.floor]; if (C.fid!=='B') return 0; const n=C.ROOMS[odaIndeks(C,camera.position.x,camera.position.z)??C.sonOda]?.n; return n==='Mescit' || n==='Ayakkabılık' ? 1 : n==='Abdesthane' ? 2 : 0; }
 const _aR=new THREE.Matrix4(), _aF=new THREE.Matrix4().makeScale(1,-1,1), _aD=[new THREE.Plane()];
 function duzlemCiz(kam,n,d,oran,ad,mip){      // n·p = d düzleminde yansıyan sahne → hedef doku (dikeyde ters)
+  if (telefon) oran=Math.min(.25,oran);
   const w=Math.max(64,Math.round(renderer.domElement.width*oran)), h=Math.max(64,Math.round(renderer.domElement.height*oran)); let rt=AYNA[ad];
   if (!rt) rt=AYNA[ad]=new THREE.RenderTarget(w,h,{ type:THREE.HalfFloatType, generateMipmaps:mip, minFilter:mip?THREE.LinearMipmapLinearFilter:THREE.LinearFilter, samples:mip?0:4 }); else if (rt.width!==w || rt.height!==h) rt.setSize(w,h);
   const [a,b,c]=n; _aR.set(1-2*a*a,-2*a*b,-2*a*c,2*d*a, -2*a*b,1-2*b*b,-2*b*c,2*d*b, -2*a*c,-2*b*c,1-2*c*c,2*d*c, 0,0,0,1);
@@ -6737,7 +7014,7 @@ function tasmaCiz(){ const w=NET.top.width, h=NET.top.height, o={ type:THREE.Hal
   for (const [P,Q] of TASMA.rt){ B.t.value=kay; B.d.value.set(1/Q.width,0); ciz(TASMA.bul,Q); B.t.value=Q.texture; B.d.value.set(0,1/P.height); ciz(TASMA.bul,P); kay=P.texture; }
   [u.a.value,u.b.value,u.c.value]=TASMA.rt.map(r=>r[0].texture); renderer.setRenderTarget(null); }
 function netles(){      // bir örnek çizer; bittiyse false
-  if (!NET.acik || !hazirMi || mode!=='walk' || DUZENLE || NET.k>=NET.N) return false;
+  if (telefon || !NET.acik || !hazirMi || mode!=='walk' || DUZENLE || NET.k>=NET.N) return false;
   netKur(); const K=NET.kam, w=NET.tek.width, h=NET.tek.height; if (!NET.k){ NET.odak=!NET.mercek?300:Number.isFinite(EF.odakZ)?EF.odak:odakBul(); renderer.setRenderTarget(NET.top); renderer.setClearColor(0,0); renderer.clear(); renderer.setClearColor(0,1); AYNA.u.uAynaBoy.value.set(1/w,1/h); AYNA.zeminVar=0; AYNA.tv.uTavan.value=0; AYNA.dv.uDuvar.value.w=1e9; if (kaliteAd!=='hizli'){ aynaCiz(camera,.5); duvarAyna(camera); } }
   NET.k++; const i=NET.k, r=Math.sqrt(halton(i,5))*NET.mercek, a=halton(i,7)*2*Math.PI, dx=r*Math.cos(a), dy=r*Math.sin(a), e=camera.matrixWorld.elements;
   K.matrixAutoUpdate=K.matrixWorldAutoUpdate=false; K.matrixWorld.copy(camera.matrixWorld); const m=K.matrixWorld.elements; for (let q=0;q<3;q++) m[12+q]+=e[q]*dx+e[4+q]*dy; K.matrixWorldInverse.copy(K.matrixWorld).invert();
@@ -6758,7 +7035,9 @@ function isikDurum(){}
 function cozunurluk(){
   const w=Math.max(1,innerWidth), h=Math.max(1,innerHeight), k=KADEMELER[kademeNo];
   const oran=Math.min(devicePixelRatio||1,k.dpr,Math.sqrt((k.px??Q().px)/(w*h)),hedefSiniri/Math.max(w,h))*k.oran;
-  if (renderer.getPixelRatio()!==oran || canvas.width!==Math.floor(w*oran) || canvas.height!==Math.floor(h*oran)){
+  const hedefW=Math.floor(w*oran), hedefH=Math.floor(h*oran);
+  const sabitEn=telefon && canvas.width===hedefW && Math.abs(canvas.height-hedefH)<hedefH*.18;
+  if (!sabitEn && (renderer.getPixelRatio()!==oran || canvas.width!==hedefW || canvas.height!==hedefH)){
     renderer.setDrawingBufferSize(w,h,oran);
     NET.k=0;
   }
@@ -6797,6 +7076,7 @@ ayar.onchange=e=>{
 // Kare aralığı sunulan animasyonu ölçer. İşlemci süresi yalnız yükseliş için ek sınırdır.
 const HIZ={ bolge:null, profiller:new Map(), son:0, mesgul:0 };
 function hizTavan(){
+  if (telefon) return 0;
   const piksel=innerWidth*innerHeight*Math.min(devicePixelRatio||1,2)**2;
   return piksel>4e6 && !hafifKaynak && !!renderer.backend.device?7:6;
 }
@@ -6805,6 +7085,7 @@ function hizBolge(){
   return mode==='orbit'?'kusbakisi':disarida?'dis':STATE.floor==='CA'?'cati':'ic';
 }
 function hizProfil(){
+  if (telefon) return null;
   if (kaliteSecimi!=='otomatik' || HD || BAKIS || DUZENLE || acilisCiz || (!window.__hazir && !SAKURA_GIRIS.aktif)){
     HIZ.son=0;
     return null;
@@ -6867,6 +7148,7 @@ function hizIzle(p,z,cpu){
   p.deneme=z+4500; p.iyi=0; p.kayit=false; HIZ.son=0;
 }
 function resize(){
+  if (telefon && (!innerWidth || !innerHeight || grafikDurdu)) return;
   HIZ.profiller.clear(); HIZ.bolge=null; HIZ.son=0;
   if (kaliteSecimi==='otomatik') kademeUygula(Math.min(kademeNo,hizTavan()));
   else cozunurluk();
@@ -6900,7 +7182,7 @@ const DRON={
     const v=document.createElement('video');
     v.muted=true; v.playsInline=true; v.preload='metadata';
     v.style.cssText='position:fixed;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;opacity:0;z-index:1';
-    v.src='ses/ucus.mp4';
+    v.src=telefon?'ses/ucus-mobil.mp4':'ses/ucus.mp4';
     document.body.append(v);
     // Ufku koruyarak yalnızca modelin alt bölümünü gölgele.
     this.perde=document.createElement('div');
@@ -7001,7 +7283,8 @@ const DRON={
     if (!v.paused || v.ended){
       // İki çekim de hareket ederken 3 saniye boyunca yumuşak çapraz çözülme.
       const zaman=this.on ? -b : a;
-      const op=_s3((zaman-.5)/3);
+      // Donmuş veya henüz çözülememiş kareyi modelin üzerine bindirme.
+      const op=telefon && (v.readyState<2 || !v.videoWidth) ? 0 : _s3((zaman-.5)/3);
       v.style.opacity=String(op);
       if (b>=0) v.pause();
     }
@@ -7264,8 +7547,10 @@ $('bIlkGiris').onclick=()=>{
   for (const k in keys) keys[k]=false;
   $('bIlkGiris').blur();
   if (document.pointerLockElement) document.exitPointerLock();
-  SAKURA_SES.uyandir();
-  SAKURA_GIRIS.baslat(true);
+  acilis.tekrarOynat(()=>{
+    SAKURA_SES.uyandir();
+    SAKURA_GIRIS.baslat(true);
+  });
 };
 $('skAtla').onclick=e=>{ e.stopPropagation(); SAKURA_GIRIS.atlaIstegi(); };
 addEventListener('pointerdown',e=>{
@@ -7311,6 +7596,11 @@ function kare(z){
   const disCanli=(!!window.__hazir || SAKURA_GIRIS.aktif) && SITE_G.visible && (disarida || (mode==='orbit' && orbit.getDistance()<12000));
   if (disCanli){ DIS.u.uZaman.value+=dt; uyanik=Math.max(uyanik,t+120); }
   SAKURA_SES.guncelle();
+  // Video tamamen görünürken arkasındaki modeli çizmeye gerek yok.
+  if (telefon && SAKURA_GIRIS.aktif && DRON.video?.readyState>=2 && DRON.video.style.opacity==='1'){
+    EF.sifirla();
+    return true;
+  }
   if (t>=uyanik){ HIZ.son=0; const s=tus||netles(); EF.sifirla(); return s; }
   const profil=hizProfil();
   NET.k=0; AYNA.dv.uDuvar.value.w=1e9; if (hazirMi && AYNA.surekli){ duvarAyna(camera); aynaCiz(camera,.5); AYNA.u.uAyna.value=AYNA.zeminVar; AYNA.u.uAynaBoy.value.set(1/renderer.domElement.width,1/renderer.domElement.height); renderer.setRenderTarget(null); }
@@ -7345,10 +7635,10 @@ function tempo(z){
 }
 function adim(z){
   rafNo=0; bekle=0;
-  if (document.hidden) return;
+  if (document.hidden || grafikDurdu) return;
   if (z!==undefined){
     tempo(z);
-    if (z-sonKare<(tempoAdet(kareAtla())-.5)*TEMPO.p){
+    if (z-sonKare<(telefon?29:(tempoAdet(kareAtla())-.5)*TEMPO.p)){
       rafNo=requestAnimationFrame(adim);
       return;
     }
@@ -7369,7 +7659,39 @@ document.addEventListener('pointerlockchange',()=>canlan()); document.addEventLi
   else canlan();
 });
 // ekran kartı bağlantısı koparsa (uyku, sürücü güncellemesi) WebGPU aygıtı geri gelmez: sayfa bir kez yenilenir; düzen tarayıcı kaydında durur
-renderer.onDeviceLost=i=>{ if (i.reason==='destroyed') return; console.warn('Ekran kartı bağlantısı koptu:',i.message); renderer._isDeviceLost=true; let s=0; try { s=+sessionStorage.getItem('katlar-kopma')||0; sessionStorage.setItem('katlar-kopma',Date.now()); } catch {} if (Date.now()-s>60000) location.reload(); else toast('Ekran kartı bağlantısı koptu; sayfayı yenileyin'); };
+function grafikKesildi(){
+  if (grafikDurdu) return;
+  grafikDurdu=true;
+  DRON.kapat();
+  let yeniden=false;
+  try {
+    yeniden=!sessionStorage.getItem('gezi-gpu-yenile');
+    sessionStorage.setItem('gezi-gpu-yenile','1');
+    if (renderer.backend.device) sessionStorage.setItem('gezi-gl-yedek','1');
+  } catch {}
+  if (yeniden){ location.reload(); return; }
+  const kutu=document.createElement('div');
+  kutu.id='grafikUyari';
+  kutu.setAttribute('role','alert');
+  $('acilis')?.remove();
+  document.body.classList.remove('sakura-giris');
+  $('sakuraYukle').style.display='none';
+  kutu.replaceChildren('Görüntü bağlantısı kesildi. ');
+  const buton=document.createElement('button');
+  buton.textContent='Yeniden aç';
+  buton.onclick=()=>location.reload();
+  kutu.append(buton);
+  kutu.style.cssText='position:fixed;inset:0;background:#192b2d;color:white;display:flex;z-index:999;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap';
+  document.body.append(kutu);
+  buton.focus();
+}
+if (telefon) canvas.addEventListener('webglcontextlost',e=>{
+  e.preventDefault();
+  grafikKesildi();
+});
+renderer.onDeviceLost=i=>{
+  if (telefon && i.reason!=='destroyed'){ grafikKesildi(); return; }
+   if (i.reason==='destroyed') return; console.warn('Ekran kartı bağlantısı koptu:',i.message); renderer._isDeviceLost=true; let s=0; try { s=+sessionStorage.getItem('katlar-kopma')||0; sessionStorage.setItem('katlar-kopma',Date.now()); } catch {} if (Date.now()-s>60000) location.reload(); else toast('Ekran kartı bağlantısı koptu; sayfayı yenileyin'); };
 camera.fov=70;camera.updateProjectionMatrix();kameraYaz();
 dongu();
 acilis.ilerle(5,'Katlar hazırlanıyor…'); window.__ready = true;
@@ -7377,7 +7699,7 @@ if (!window.__ilkGiris) applyView();
 // Açılış perdesi süreyle değil, kaynakların ve ilk görüntünün tamamlanmasıyla kalkar.
 function katlariHazirla(){
   // K4–K8 paylaşacakları K3 geometrisi tamamlanmadan klonlanmamalı.
-  const sira=['K1','K2','K3','K4','K5','K6','K7','K8'];
+  const sira=telefon?['K1']:['K1','K2','K3','K4','K5','K6','K7','K8'];
   function devam(){
     while (sira.length && !CTX[sira[0]]._bekliyor) sira.shift();
     if (!sira.length) return;
@@ -7446,6 +7768,7 @@ async function acilisiHazirla(){
     await SITE_G.userData.hazir;
     // Atla'ya basıldığında bant genişliğini giriş holüne bırak.
     function cevreNetlestir(){
+      if (telefon) return;
       const u=DIS.u;
       if (kaynakKalite!=='hizli') DIS.dizi('malzeme-n.jpg',false).then(t=>{
         const eski=u.tKab.value;
