@@ -7155,7 +7155,7 @@ const SAKURA_GIRIS={
   },
   atlaIstegi(){
     if (!this.aktif || this.atlaniyor) return;
-    if (this.yukTamam && !window.__sakuraYalniz){ this.bitir(); return; }
+    if (this.kapiHazir || this.yukTamam){ this.bitir(); return; }
     this.atlaniyor=true;
     $('skAtla').style.display='none';
     this.hudYaz(Math.max(this.gosterOran,.84),'Giriş kapısı hazırlanıyor…',0);
@@ -7394,6 +7394,8 @@ async function acilisiHazirla(){
       await bodrumDokuKurAsync();
     }
     if (DIS.hazir) DIS.yenile();
+    SAKURA_GIRIS.kapiHazir=true;
+    if (SAKURA_GIRIS.atlaniyor) SAKURA_GIRIS.bitir();
 
     SAKURA_GIRIS.yukGuncelle(.68,'Sakura Yolu · İç mekân dokuları yükleniyor…');
     erteliTexBaslat();
@@ -7414,10 +7416,7 @@ async function acilisiHazirla(){
     while (isitan || Object.values(CTX).some(C=>C.isik===null)) await bekle();
     window.__hazir??=performance.now();
     SAKURA_GIRIS.yukTamam=true;
-    if (SAKURA_GIRIS.atlaniyor){
-      SAKURA_GIRIS.bitir();
-      if (cevreErtelendi) bosta(cevreNetlestir);
-    }
+    if (cevreErtelendi) bosta(cevreNetlestir);
     SAKURA_GIRIS.yukGuncelle(1,'Kuzey Sakura Bulvarı · Eğitim merkezine yürüyüş');
     katlariHazirla();
     return;
