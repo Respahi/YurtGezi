@@ -398,6 +398,12 @@ const azBellek=(navigator.deviceMemory??Infinity)<=4;
 const hafifKaynak=darEkran || azBellek;
 const acilisSecimi=(()=>{ try { const ad=bellek.getItem('katlar-kalite'); return Object.hasOwn(KALITE,ad)?ad:'otomatik'; } catch { return 'otomatik'; } })();
 let kaliteSecimi=acilisSecimi, kaynakKalite=acilisSecimi==='otomatik'?(hafifKaynak?'hizli':'dengeli'):acilisSecimi;
+function ilkTurMu(){
+  if (new URLSearchParams(location.search).get('giris')==='1') return true;
+  try { return !bellek.getItem('katlar-ilk-giris-v1') && !matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  catch { return false; }
+}
+window.__ilkGiris=ilkTurMu();
 const _onSakuraBin=location.protocol!=='file:'?fetch('models/sakura.bin').then(r=>{ if (!r.ok) throw new Error('sakura.bin'); return r.arrayBuffer(); }):null;
 const _onZeminJson=location.protocol!=='file:'?fetch('textures/cevre/zemin.json').then(r=>{ if (!r.ok) throw new Error('zemin.json'); return r.json(); }):null;
 const renderer = new THREE.WebGPURenderer({ canvas, antialias:kaynakKalite!=='hizli', powerPreference:'high-performance', forceWebGL:/[?&]webgl=1/.test(location.search) || /Firefox/.test(navigator.userAgent) });
@@ -774,7 +780,7 @@ for (const [k,m] of Object.entries(M)) m.name=k;
 let _dokuP=null;
 const dokuBaslat=(avara=false)=>_dokuP??=dokularYukle(avara);
 acilis.ilerle(3,'Dokular yükleniyor…');
-let dokuHazir=dokuBaslat();
+let dokuHazir=window.__ilkGiris ? null : dokuBaslat();
 M.duvet.side = THREE.DoubleSide;
 
 /* ============================================================
@@ -4051,7 +4057,7 @@ const _dm=(ad,d,o={})=>{ const m=new THREE.NodeMaterial(); m.setValues({ toneMap
     _dm('dCim',{ positionNode:konum, vertexNode:select(gizli.greaterThan(.5),vec4(0,0,2,1),cameraProjectionMatrix.mul(positionView)), fragmentNode:vec4(vC,1) },{ side:yan }); }
 }
 /* yükleme: katman dizisi ızgara resimden sökülür (kalite düşükse küçültülür) */
-DIS.dizi=(ad,srgb)=>fetch('textures/cevre/'+ad).then(r=>{ if (!r.ok) throw new Error(ad); return r.blob(); }).then(b=>createImageBitmap(b,{ premultiplyAlpha:'none', colorSpaceConversion:'none' })).then(im=>{ const n=kaynakKalite==='yuksek'?1024:kaynakKalite==='dengeli'?512:256, k=im.width/4, v=new Uint8Array(n*n*4*16), c=document.createElement('canvas'); c.width=c.height=n; const g=c.getContext('2d',{ willReadFrequently:true }); g.imageSmoothingQuality='high'; g.setTransform(1,0,0,-1,0,n);
+DIS.dizi=(ad,srgb)=>fetch('textures/cevre/'+ad).then(r=>{ if (!r.ok) throw new Error(ad); return r.blob(); }).then(b=>createImageBitmap(b,{ premultiplyAlpha:'none', colorSpaceConversion:'none' })).then(im=>{ const k=im.width/4, n=Math.min(k,kaynakKalite==='yuksek'?1024:kaynakKalite==='dengeli'?512:256), v=new Uint8Array(n*n*4*16), c=document.createElement('canvas'); c.width=c.height=n; const g=c.getContext('2d',{ willReadFrequently:true }); g.imageSmoothingQuality='high'; g.setTransform(1,0,0,-1,0,n);
   for (let i=0;i<16;i++){ g.drawImage(im,(i%4)*k,(i>>2)*k,k,k,0,0,n,n); v.set(g.getImageData(0,0,n,n).data,i*n*n*4); } im.close(); const t=new THREE.DataArrayTexture(v,n,n,16); t.format=THREE.RGBAFormat; t.colorSpace=srgb?THREE.SRGBColorSpace:THREE.NoColorSpace; t.wrapS=t.wrapT=THREE.RepeatWrapping; t.minFilter=THREE.LinearMipmapLinearFilter; t.magFilter=THREE.LinearFilter; t.generateMipmaps=true; t.anisotropy=kaynakKalite==='yuksek'?8:4; t.needsUpdate=true; t.onUpdate=()=>{ t.image.data=null; t.onUpdate=null; }; return t; });
 
 /* ---- geometri: yüzeyler tek malzemede birleşir ---- */
@@ -5408,8 +5414,8 @@ function agacSec(k){ if (!AGAC.G.length || !SITE_G.visible) return; k.updateMatr
   if (location.protocol!=='file:'){ const yer='textures/cevre/', tx=(ad,enb,o={},kritik=true)=>{ const t=new THREE.Texture(); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=kaynakKalite==='yuksek'?8:4; Object.assign(t,o); return dokuDoldur(t,yer+ad,enb,kritik).then(()=>t); }, b=kaynakKalite==='yuksek'?8192:kaynakKalite==='dengeli'?4096:2048, u=DIS.u;
     const hata=e=>console.warn('Çevre yüklenemedi:',e?.message||e);
     const sakuraIs=Promise.allSettled([
-      tx('ufuk.jpg',b,{ wrapS:THREE.RepeatWrapping }).then(t=>{ M.dUfuk.map=t; M.dUfuk.needsUpdate=true; u.tUfuk.value=t; UZAK_G.visible=false; SAHNE.add(kubbe); SITE_G.add(kir); SITE_G.userData.kubbe=kubbe; arkaSec(); }),
-      DIS.dizi('malzeme.jpg',true).then(t=>{ u.tRenk.value=t; }), DIS.dizi('malzeme-n.jpg',false).then(t=>{ u.tKab.value=t; }),
+      tx(window.__ilkGiris?'on-ufuk.jpg':'ufuk.jpg',b,{ wrapS:THREE.RepeatWrapping }).then(t=>{ M.dUfuk.map=t; M.dUfuk.needsUpdate=true; u.tUfuk.value=t; UZAK_G.visible=false; SAHNE.add(kubbe); SITE_G.add(kir); SITE_G.userData.kubbe=kubbe; arkaSec(); }),
+      DIS.dizi('malzeme.jpg',true).then(t=>{ u.tRenk.value=t; }), DIS.dizi(window.__ilkGiris?'on-kabartma.jpg':'malzeme-n.jpg',false).then(t=>{ u.tKab.value=t; }),
       tx('zemin.jpg',Math.min(4096,b)).then(t=>{ u.tFoto.value=t; }), tx('zemin-tur.png',1024,{ colorSpace:THREE.NoColorSpace }).then(t=>{ u.tTur.value=t; }),
       tx('dal.webp',Math.min(2048,KALITE[kaynakKalite].doku*2)).then(t=>{ u.tDal.value=t; }),
       (_onSakuraBin??fetch('models/sakura.bin').then(r=>{ if (!r.ok) throw new Error('sakura.bin'); return r.arrayBuffer(); })).then(b=>{ SAKURA_3D.buf=b; sakura3DKur(); }),
@@ -6814,11 +6820,6 @@ function kameraOynadi(){        // son çizilen kareye göre; göz fark etmeyece
    kullanıcı sakura çiçekleri altında yürürken arka planda çevre, Zemin kat modeli, dokular ve Zemin hazır ışığı sessizce kurulur.
    Yol sonunda kamera ağır ve sinematik bir yükselişle Eğitim Merkezinin arka bahçesine çıkar, yay uzunluğuna göre dengelenmiş
    dingin bir hilal turuyla yerleşkeyi ziyaretçiye sindire sindire izletir ve Giriş Holü ana kapısı önüne yumuşakça iner. */
-function ilkTurMu(){
-  if (new URLSearchParams(location.search).get('giris')==='1') return true;
-  try { return !bellek.getItem(SAKURA_GIRIS.ANAHTAR) && !matchMedia('(prefers-reduced-motion: reduce)').matches; }
-  catch { return false; }
-}
 const _skPos=new THREE.Vector3(), _skYol=new THREE.Vector3(), _skHedef=new THREE.Vector3(), _skEuler=new THREE.Euler(0,0,0,'YXZ');
 const _s3=t=>{ const x=Math.max(0,Math.min(1,t)); return x*x*(3-2*x); };
 const _s5=t=>{ const x=Math.max(0,Math.min(1,t)); return x*x*x*(x*(x*6-15)+10); };
@@ -6829,7 +6830,7 @@ const DRON={
   hazirla(){
     this.kapat();
     const v=document.createElement('video');
-    v.muted=true; v.playsInline=true; v.preload='auto';
+    v.muted=true; v.playsInline=true; v.preload='metadata';
     v.style.cssText='position:fixed;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;opacity:0;z-index:1';
     v.src='ses/ucus.mp4';
     document.body.append(v);
@@ -7033,6 +7034,7 @@ const SAKURA_GIRIS={
     if (!this.aktif) return;
     if (BAKIS || HD){ this.iptal(); return; }
     if (!this.egri) this.egriKur();
+    if (this.atlaniyor) return;
     this.zaman+=dt;
     // Klavye / fare / dokunmatik ile hafif bakış desteği (gökyüzünde de yumuşakça korunur, inişte kapıya hizalanır)
     const kx=(keys.KeyA||keys.ArrowLeft||keys.KeyQ?1:0)-(keys.KeyD||keys.ArrowRight||keys.KeyE?1:0);
@@ -7042,6 +7044,7 @@ const SAKURA_GIRIS={
 
     const yolBoy=this.YOL_Z0-this.YOL_Z1; // 4930 cm
     const bazYolCm=236*Math.min(1,.34+this.zaman*.42); // ~21,5 sn sakin yürüyüş
+    if (this.yolU>.35 && DRON.video?.preload==='metadata') DRON.video.preload='auto';
     if (this.yolU<1){
       let vYol=bazYolCm;
       // Arka plandaki Zemin modeli ve ışığı henüz bitmediyse yol sonuna yaklaşırken yürüyüşü nazikçe yavaşlat
@@ -7150,31 +7153,13 @@ const SAKURA_GIRIS={
     uyanik=Math.max(uyanik,performance.now()+200);
     if (this.yolU>=1 && this.havaS>=.9998 && this.yukTamam) this.bitir();
   },
-  async atlaIstegi(){
+  atlaIstegi(){
     if (!this.aktif || this.atlaniyor) return;
     if (this.yukTamam && !window.__sakuraYalniz){ this.bitir(); return; }
     this.atlaniyor=true;
     $('skAtla').style.display='none';
-    this.hudYaz(Math.max(this.gosterOran,.84),'Giriş Holü hazırlanıyor…',0);
-    await new Promise(r=>requestAnimationFrame(r));
-    window.__sakuraYalniz=false; window.__sakuraAcildi=true;
-    erteliTexBaslat();
-    if (_sokakAracGen){ while (!_sokakAracGen.next().done); _sokakAracGen=null; }
-    if (_agacDevamGen){ while (!_agacDevamGen.next().done); _agacDevamGen=null; }
-    if (_cimGen){ while (!_cimGen.next().done); _cimGen=null; }
-    _catiMergeIs?.();
-    merdivenDokuKur();
-    ensureFloor('Z'); ensureFloor('B'); disGiydir(); bodrumDokuKur();
-    if (DIS.hazir && !DIS.is && !DIS.u.uGok.value) DIS.yenile();
-    gokHazir=gokBaslat();
-    await (dokuHazir??=dokuBaslat(false));
-    applyView();
-    const s0=performance.now();
-    while ((isitan || CTX.Z.isik===null) && performance.now()-s0<4000) await new Promise(r=>requestAnimationFrame(r));
-    window.__hazir??=performance.now();
-    this.yukTamam=true; this.atlaniyor=false;
-    katlariHazirla();
-    if (this.aktif) this.bitir();
+    this.hudYaz(Math.max(this.gosterOran,.84),'Giriş kapısı hazırlanıyor…',0);
+    DRON.kapat();
   },
   bitir(){
     if (!this.aktif) return;
@@ -7261,11 +7246,6 @@ function kare(z){
   const mercek=efAcik && k.dof>0 && NET.mercek>0;
   const hareket=efAcik && k.mb>0 && EF.mb>0 && oynadi && EF.hazirVP;
   if (mercek || hareket) efCiz(dt,t,mercek,hareket); else renderer.render(scene,camera);
-  if(window.__hazir && $('load').style.display==='none' && !SAKURA_GIRIS.sahneHazir){
-    SAKURA_GIRIS.sahneHazir=true;
-    if (ilkTurMu()) SAKURA_GIRIS.baslat(true);
-    acilis.gir();
-  }
   if (efAcik){
     EF.onceVP.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);
     EF.hazirVP=true;
@@ -7357,7 +7337,91 @@ function katParcasi(C,son){
 }
 async function acilisiHazirla(){
   const e=$('load'), bekle=()=>new Promise(r=>requestAnimationFrame(r));
+  const ilkGiris=window.__ilkGiris;
+  if (ilkGiris){
+    acilis.ilerle(6,'Sakura Yolu hazırlanıyor…');
+    window.__sakuraYalniz=true;
+    SAKURA_GIRIS.yukGuncelle(.10,'Sakura Yolu hazırlanıyor…');
+    // 1. İlk başta YALNIZCA Sakura Yolu kaynakları beklenir; diğer ağaç türleri, çim, araçlar, Zemin kat modeli ve ışığı arkaya bırakılır
+    await (SITE_G.userData.sakuraHazir ?? SITE_G.userData.hazir);
+    DIS.hizliGolge();
+    window.__sakuraAcildi=true;
+    SAKURA_GIRIS.yukGuncelle(.18,'Sakura Yolu hazır · Yerleşke arka planda kuruluyor…');
+    SAKURA_GIRIS.baslat(false);
+    shadowsDirty(); acilisCiz=true; try { kare(); } finally { acilisCiz=false; }
+    if (renderer.backend.device) await renderer.backend.device.queue.onSubmittedWorkDone();
+    await bekle();
+    e.style.display='none';
+    performance.mark('sakura-ilk-kare');
+    acilis.gir();
+    SAKURA_SES.yukle();
+    // İç mekân isteklerini geometri üretimiyle örtüştür.
+    dokuHazir??=dokuBaslat(true);
 
+    // 2. Kullanıcı Sakura Yolu'nda 60 FPS akıcılıkla yürürken arka planda küçük dilimler (<=4,5 ms/kare) hâlinde kalan her şey tamamlanır
+    await bekle(); await bekle();
+    SAKURA_GIRIS.yukGuncelle(.24,'Sakura Yolu · Çevre ve peyzaj tamamlanıyor…');
+    if (_sokakAracGen){ await jeneratorYurut(_sokakAracGen,4.5,()=>SAKURA_GIRIS.atlaniyor); _sokakAracGen=null; }
+    if (_agacDevamGen){ await jeneratorYurut(_agacDevamGen,4.5,()=>SAKURA_GIRIS.atlaniyor); _agacDevamGen=null; }
+    if (_cimGen){ await jeneratorYurut(_cimGen,4.5,()=>SAKURA_GIRIS.atlaniyor); _cimGen=null; }
+    _catiMergeIs?.();
+    await SITE_G.userData.hazir;
+    // Atla'ya basıldığında bant genişliğini giriş holüne bırak.
+    function cevreNetlestir(){
+      const u=DIS.u;
+      if (kaynakKalite!=='hizli') DIS.dizi('malzeme-n.jpg',false).then(t=>{
+        const eski=u.tKab.value;
+        u.tKab.value=t;
+        eski.dispose();
+        canlan();
+      }).catch(console.warn);
+      const en=kaynakKalite==='yuksek'?8192:kaynakKalite==='dengeli'?4096:2048;
+      if (en>2048) dokuDoldur(u.tUfuk.value,'textures/cevre/ufuk.jpg',en,false).then(()=>canlan()).catch(console.warn);
+    }
+    const cevreErtelendi=SAKURA_GIRIS.atlaniyor;
+    if (!cevreErtelendi) cevreNetlestir();
+
+    if (CTX.Z._bekliyor){
+      SAKURA_GIRIS.yukGuncelle(.38,'Sakura Yolu · Zemin kat modeli çiziliyor…');
+      await ensureFloorAsync('Z',4.5);
+      // Lobi ışıklarını bodrum ve cephe hazırlanırken indir.
+      if (CTX.Z.kabuk) isikVeri(isikOzet(CTX.Z)).catch(console.warn);
+    }
+    if (CTX.B._bekliyor){
+      SAKURA_GIRIS.yukGuncelle(.54,'Sakura Yolu · Bodrum ve dış cephe temeli kuruluyor…');
+      await ensureFloorAsync('B',4.5);
+      await disGiydirAsync();
+      await bodrumDokuKurAsync();
+    }
+    if (DIS.hazir) DIS.yenile();
+
+    SAKURA_GIRIS.yukGuncelle(.68,'Sakura Yolu · İç mekân dokuları yükleniyor…');
+    erteliTexBaslat();
+    gokHazir=gokBaslat();
+    dokuHazir??=dokuBaslat(true);
+    await Promise.all([dokuHazir,gokHazir]);
+    while (acilisDokular.size) await Promise.allSettled([...acilisDokular]);
+    await bekle();
+
+    window.__sakuraYalniz=false;
+    SAKURA_GIRIS.yukGuncelle(.82,'Sakura Yolu · Zemin kat ışıkları hazırlanıyor…');
+    if (SAKURA_GIRIS.aktif){
+      const kp=camera.position.clone(), kr=camera.rotation.clone();
+      applyView();
+      camera.position.copy(kp); camera.rotation.copy(kr);
+    } else applyView();
+    if (!DUZENLE && CTX.Z.isik===undefined) isikAc(CTX.Z);
+    while (isitan || Object.values(CTX).some(C=>C.isik===null)) await bekle();
+    window.__hazir??=performance.now();
+    SAKURA_GIRIS.yukTamam=true;
+    if (SAKURA_GIRIS.atlaniyor){
+      SAKURA_GIRIS.bitir();
+      if (cevreErtelendi) bosta(cevreNetlestir);
+    }
+    SAKURA_GIRIS.yukGuncelle(1,'Kuzey Sakura Bulvarı · Eğitim merkezine yürüyüş');
+    katlariHazirla();
+    return;
+  }
   gokHazir=gokBaslat();
   dokuHazir??=dokuBaslat();
   e.textContent='Dokular ve çevre yükleniyor…';
@@ -7375,6 +7439,8 @@ async function acilisiHazirla(){
   if (renderer.backend.device) await renderer.backend.device.queue.onSubmittedWorkDone();
   await bekle();
   window.__hazir=performance.now(); isikPerde();
+  SAKURA_GIRIS.sahneHazir=true;
+  acilis.gir();
   bosta(()=>SAKURA_SES.yukle());
   bosta(bodrumDokuKur);
   katlariHazirla();
